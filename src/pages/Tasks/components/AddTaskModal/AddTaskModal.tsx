@@ -2,18 +2,8 @@ import { Dialog } from "@/components/ui/dialog";
 import type { AddTaskModalProps, TaskForm } from "../../lib/types";
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { createTask } from "@/lib/storage";
 import ModalContent from "../ModalContent";
-
-async function createNewTask(data: TaskForm) {
-    const res = await fetch("http://localhost:3000/api/tasks", {
-        method: "POST",
-        credentials: "include",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-    })
-    if(!res.ok) throw new Error("Failed to create new task");
-    return res.json();
-}
 
 export default function AddTaskModal({ open, onClose, onSuccess, onError } : AddTaskModalProps) {
     const queryClient = useQueryClient();
@@ -27,7 +17,7 @@ export default function AddTaskModal({ open, onClose, onSuccess, onError } : Add
     const [formData, setFormData] = useState<TaskForm>(initialForm);
 
     const { mutate, isPending } = useMutation({
-        mutationFn: createNewTask,
+        mutationFn: createTask,
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["tasks"] })
             handleClose()

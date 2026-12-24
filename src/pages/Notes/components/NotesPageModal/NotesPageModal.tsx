@@ -3,6 +3,7 @@ import NotesPageModalContent from "./NotesPageModalContent";
 import type { NotesForm } from "../../lib/types";
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { createNote } from "@/lib/storage";
 
 interface NotesPageModalProps {
     open: boolean;
@@ -20,16 +21,7 @@ export default function NotesPageModal({ open, onClose }:NotesPageModalProps) {
   const [notesFormData, setNotesFormData] = useState<NotesForm>(NotesInitialForm);
 
   const { mutate, isPending } = useMutation({
-    mutationFn: async(data: NotesForm) => {
-      const res = await fetch(`http://localhost:3000/api/notes`, {
-        method: "POST",
-        credentials: "include",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      })
-      if(!res.ok) throw new Error("Failed to create new note");
-      return res.json();
-    },
+    mutationFn: createNote,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["notes"] })
       CloseNotesModal()

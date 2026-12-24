@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { createRoutine } from "@/lib/storage";
 import type { AddRecurringTaskModalProps, RecurringTaskForm } from "../../lib/types";
 import { useState } from "react";
 import { Dialog } from "@/components/ui/dialog";
@@ -10,23 +11,12 @@ const initialForm: RecurringTaskForm = {
   priority: "medium",
 };
 
-async function createRecurringTasks(data: RecurringTaskForm) {
-    const res = await fetch(`http://localhost:3000/api/recurring-tasks`, {
-        method: "POST",
-        credentials: "include",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-    });
-    if(!res.ok) throw new Error("Failed to create recurring task");
-    return res.json();
-}
-
 export default function AddRecurringTaskModal({ open, onClose, onSuccess, onError }: AddRecurringTaskModalProps) {
     const queryClient = useQueryClient();
     const [formData, setFormData] = useState<RecurringTaskForm>(initialForm);
 
     const { mutate, isPending } = useMutation({
-        mutationFn: createRecurringTasks,
+        mutationFn: createRoutine,
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["recurring-tasks"] });
             handleClose();

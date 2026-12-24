@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { deleteTask, getTasks, toggleTask } from "@/lib/storage";
 import TasksPageHeading from "./components/TasksPageHeading";
 import type { Task } from "./lib/types";
 import { useState } from "react";
@@ -17,37 +18,18 @@ export default function TasksPage(){
     const queryClient = useQueryClient();
     const { data: tasks = [], isLoading } = useQuery<Task[]>({
         queryKey: ["tasks"],
-        queryFn: async () => {
-            await fetch("http://localhost:3000/api/recurring-tasks/generate", {
-                method: "PATCH",
-                credentials: "include",
-            });
-            const res = await fetch("http://localhost:3000/api/tasks", { credentials: "include" });
-            if (!res.ok) throw new Error("Failed to fetch tasks");
-            return res.json();
-        }
+        queryFn: getTasks,
     })
 
-    const { mutate: toggleTask } = useMutation({
-        mutationFn: async(id: string) => {
-            const res = await fetch(`http://localhost:3000/api/tasks/${id}/toggle`, {
-                method: 'PATCH',
-                credentials: 'include',
-            });
-            if(!res.ok) throw new Error("Failed to toggle task");
-            return res.json();
-        },
+    const { mutate: toggle } = useMutation({
+        mutationFn: toggleTask,
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["tasks"] })
         },
     })
 
-    const { mutate: deleteTask } = useMutation({
-        mutationFn: async(id: string) => {
-            const res = await fetch(`http://localhost:3000/api/tasks/${id}`, {method: "DELETE", credentials: "include",});
-            if(!res.ok) throw new Error("Failed to toggle task");
-            return res.json();
-        },
+    const { mutate: remove } = useMutation({
+        mutationFn: deleteTask,
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["tasks"] });
         },
@@ -55,8 +37,8 @@ export default function TasksPage(){
 
     const pendingTasks = tasks.filter(task => task.status === 'pending');
     const completedTasks = tasks.filter(task => task.status === 'completed');
-    const handleToggle = (id: string) => { toggleTask(id) }
-    const handleDelete = (id: string) => deleteTask(id);
+    const handleToggle = (id: string) => { toggle(id) }
+    const handleDelete = (id: string) => remove(id);
     return (
         <>
             <TasksPageHeading taskCount={pendingTasks.length} onOpen={() => setModalOpen(true)} />

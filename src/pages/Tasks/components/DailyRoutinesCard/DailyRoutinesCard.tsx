@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query"
+import { getRoutines } from "@/lib/storage";
 import { Repeat } from "lucide-react";
 import { useState } from "react"
 import AddRecurringTaskModal from "../AddRecurringTaskModal/AddRecurringTaskModal";
@@ -13,14 +14,7 @@ export default function DailyRoutinesCard({ onSuccess, onError } : DailyRoutines
 
     const { data: routines = [] } = useQuery({
         queryKey: ["recurring-tasks"],
-        queryFn: async () => {
-            const res = await fetch(`http://localhost:3000/api/recurring-tasks`, {
-                method: "GET",
-                credentials: "include",
-            });
-            if (!res.ok) throw new Error("Failed to fetch recurring tasks");
-            return res.json();
-        },
+        queryFn: getRoutines,
     });
 
     const preview = routines.slice(0, 3);

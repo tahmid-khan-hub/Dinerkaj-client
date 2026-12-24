@@ -5,6 +5,7 @@ import DailyRoutineItem from "./DailyRoutineItem";
 import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { deleteRoutine } from "@/lib/storage";
 import { useState } from "react";
 import DeleteDialog from "../DeleteDialog";
 
@@ -14,11 +15,6 @@ interface DailyRoutinesListModalProps {
   routines: RecurringTask[];
   onAdd: () => void;
 };
-
-async function deleteRoutine(id: string) {
-  const res = await fetch(`http://localhost:3000/api/recurring-tasks/${id}`, { method: "DELETE", credentials: "include" });
-  if (!res.ok) throw new Error("Failed to delete routine");
-}
 
 export default function DailyRoutinesListModal({ open, onClose, routines, onAdd, } : DailyRoutinesListModalProps) {
   const queryClient = useQueryClient();
