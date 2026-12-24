@@ -1,5 +1,4 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import SignInSuccessAlert from "../SignIn/components/SignInSuccessAlert";
 import TasksPageHeading from "./components/TasksPageHeading";
 import type { Task } from "./lib/types";
 import { useState } from "react";
@@ -60,7 +59,6 @@ export default function TasksPage(){
     const handleDelete = (id: string) => deleteTask(id);
     return (
         <>
-            <SignInSuccessAlert />
             <TasksPageHeading taskCount={pendingTasks.length} onOpen={() => setModalOpen(true)} />
             <div className="p-3 grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-3 items-start">
                 {/* Left column */}
