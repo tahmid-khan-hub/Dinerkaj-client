@@ -34,7 +34,7 @@ export default function NotesPageModal({ open, onClose }:NotesPageModalProps) {
       queryClient.invalidateQueries({ queryKey: ["notes"] })
       CloseNotesModal()
     },
-    onError: () => {  }
+    onError: (error) => { console.log(error.message) }
   })
 
   const updateNotesForm = (field: string, value: string) => {

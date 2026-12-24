@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { DialogContent, DialogHeader, DialogTitle, } from "@/components/ui/dialog";
 import type { NotesPageModalContentProps } from "../../lib/types";
 import { categories } from "../../lib/utils";
+import { Loader2 } from "lucide-react";
 
 export default function NotesPageModalContent({formData, updateForm, handleClose, isPending, onSubmit}:NotesPageModalContentProps) {
     return (
@@ -18,7 +19,7 @@ export default function NotesPageModalContent({formData, updateForm, handleClose
                         <input
                         type="text" placeholder="Enter a descriptive title..."
                         value={formData.title} 
-                        onChange={e => updateForm("notesTitle", e.target.value)}
+                        onChange={e => updateForm("title", e.target.value)}
                         className="w-full bg-(--bg-elevated) border border-(--border) rounded-md px-3 py-2 text-sm text-(--text-primary) placeholder:text-(--text-muted) outline-none focus:border-(--accent) transition-colors"
                         />
                     </div>
@@ -46,7 +47,7 @@ export default function NotesPageModalContent({formData, updateForm, handleClose
                         <textarea
                         placeholder="Start typing your brilliance here..." rows={6}
                         value={formData.description}
-                        onChange={e => updateForm("notesDescription" ,e.target.value)}
+                        onChange={e => updateForm("description" ,e.target.value)}
                         className="w-full bg-(--bg-elevated) border border-(--border) rounded-md px-3 py-2 text-sm text-(--text-primary) placeholder:text-(--text-muted) outline-none focus:border-(--accent) transition-colors resize-none"
                         />
                     </div>
@@ -63,7 +64,9 @@ export default function NotesPageModalContent({formData, updateForm, handleClose
                         disabled={!formData.title.trim() || isPending}
                         className="flex-1 bg-(--accent-soft) text-(--accent) border border-(--accent)/20 hover:bg-(--accent)/20 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                         >
-                            Save Note
+                           {isPending ? (
+                            <span className="flex items-center gap-2"> <Loader2 className="w-3 h-3 animate-spin" /> Saving... </span>
+                            ) : "Save note" }
                         </Button>
                     </div>
                 </div>
