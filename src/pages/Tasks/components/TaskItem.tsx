@@ -8,7 +8,7 @@ import { formatDueDate } from "../lib/utils";
 interface TaskItemProps {
   task: Task;
   onToggle: (id: string) => void;
-  onDelete: (id: string) => void;
+  onDelete?: (id: string) => void;
 }
 
 export default function TaskItem({ task, onToggle, onDelete }: TaskItemProps) {
@@ -69,7 +69,7 @@ export default function TaskItem({ task, onToggle, onDelete }: TaskItemProps) {
       </div>
 
       {/* Delete button */}
-      {!isCompleted && (
+      {!isCompleted && onDelete && (
         <button
           onClick={() => setConfirmOpen(true)}
           className="opacity-0 group-hover:opacity-100 transition-opacity mt-1 p-1 rounded text-(--text-muted) hover:text-red-400 hover:bg-(--bg-surface) shrink-0"
@@ -80,7 +80,7 @@ export default function TaskItem({ task, onToggle, onDelete }: TaskItemProps) {
 
       <DeleteDialog open={confirmOpen} title="Remove task?" description={`"${task.title}" will be permanently removed from today's list.`}
       isPending={false}
-      onConfirm={() => { onDelete(task.id); setConfirmOpen(false); }}
+      onConfirm={() => { onDelete?.(task.id); setConfirmOpen(false); }}
       onCancel={() => setConfirmOpen(false)} />
     </div>
   );
