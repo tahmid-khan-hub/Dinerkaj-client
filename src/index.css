@@ -1,45 +1,55 @@
 @import "tailwindcss";
+@import "@fontsource-variable/anek-latin/wdth.css";
+@import "@fontsource-variable/anek-bangla/wght.css";
 
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap');
+/* One font for the whole app: Anek Latin for English, Anek Bangla for Bangla */
+@theme {
+  --font-sans: "Anek Latin Variable", "Anek Bangla Variable", system-ui, sans-serif;
+  --font-serif: "Anek Latin Variable", "Anek Bangla Variable", system-ui, sans-serif;
+}
 
-/* ── Void + Rose Gold ── */
+/* ── Night + Yellow ── */
 :root {
-  --bg:             #111010;
-  --bg-surface:     #191717;
-  --bg-elevated:    #211f1f;
-  --border:         #2a2727;
+  color-scheme: dark;
 
-  --text-primary:   #e8e0dc;
-  --text-secondary: #8a7f7c;
-  --text-muted:     #4d4543;
+  --bg:             #131316;
+  --bg-surface:     color-mix(in srgb, var(--bg), white 8%);
+  --bg-elevated:    color-mix(in srgb, var(--bg), white 14%);
+  --border:         color-mix(in srgb, var(--bg), white 20%);
 
-  --accent:         #c9956f;
-  --accent-light:   #d4a882;
-  --accent-soft:    rgba(201, 149, 111, 0.1);
+  --text-primary:   #F6F5F0;
+  --text-secondary: #B9B9C2;
+  --text-muted:     #A6A6B0;
 
-  --success:        #7db88a;
-  --danger:         #c97070;
+  --accent:         #FFD21F;
+  --accent-light:   #FFE47A;
+  --accent-soft:    rgba(255, 210, 31, 0.14);
+  --on-accent:      #1A1703; /* dark text on top of yellow */
 
-  --font-display: 'Instrument Serif', Georgia, serif;
-  --font-ui:      'DM Sans', sans-serif;
+  --success:        #7DD68F;
+  --danger:         #FF9478;
 
-  --radius-sm:    6px;
-  --radius-md:    12px;
+  --radius-sm:    8px;
+  --radius-md:    14px;
   --radius-lg:    20px;
 }
 
-body {
-  background-color: var(--bg);
-  color: var(--text-primary);
-  font-family: var(--font-ui);
-  font-weight: 400;
-  line-height: 1.6;
-  min-height: 100vh;
-}
+@layer base {
+  body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.35;
+    min-height: 100vh;
+  }
 
-h1, h2, h3 {
-  font-family: var(--font-display);
-  font-weight: 400;
-  line-height: 1.2;
-  color: var(--text-primary);
+  h1, h2, h3 {
+    line-height: 1.1;
+    color: var(--text-primary);
+  }
+
+  h1 {
+    font-weight: 800;
+    font-stretch: 112%;
+  }
 }

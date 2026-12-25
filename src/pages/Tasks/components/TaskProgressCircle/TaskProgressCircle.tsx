@@ -34,7 +34,7 @@ export default function TaskProgressCircle() {
                         />  
                     </PieChart>
                     <div className="absolute inset-0 flex flex-col items-center justify-center">
-                        <span className="text-3xl font-semibold text-(--text-primary) font-[Instrument_Serif]">
+                        <span className="text-3xl font-extrabold text-(--text-primary)">
                             {percentage}%
                         </span>
                     </div>
