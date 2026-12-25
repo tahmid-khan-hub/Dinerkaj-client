@@ -1,27 +1,16 @@
-import Sidebar from "./Sidebar";
-import MobileHeader from "./MobileHeader";
-import { useLocation } from "react-router";
+import BottomBar from "./BottomBar";
 
 interface Props {
-  children: React.ReactNode
+  children: React.ReactNode;
 }
 
-export default function AppShell({ children } : Props) {
-    const location = useLocation();
-    const activePage = location.pathname.replace('/','') as 'tasks' | 'plans' | 'notes';
-
-    return (
-        <div className="flex overflow-hidden h-screen bg-(--bg)">
-            <div className="hidden md:flex">
-                <Sidebar activePage={activePage} onNavigate={() => {}} />
-            </div>
-            {/* mobile header */}
-            <div className="md:hidden">
-                <MobileHeader activePage={activePage} onNavigate={() => {}} />
-            </div>
-            <main className="flex-1 overflow-y-auto md:pt-0 pt-14">
-                {children}
-            </main>
-        </div>
-    )
+export default function AppShell({ children }: Props) {
+  return (
+    <div className="h-dvh bg-(--bg)">
+      <main className="h-full overflow-y-auto pt-[calc(1.5rem+env(safe-area-inset-top))] pb-32">
+        {children}
+      </main>
+      <BottomBar />
+    </div>
+  );
 }
