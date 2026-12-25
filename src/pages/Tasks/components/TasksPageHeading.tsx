@@ -1,25 +1,19 @@
-import { Button } from "@/components/ui/button";
-import { Plus } from "lucide-react";
-import type { TasksPageHeadingProps } from "../lib/types";
+export default function TasksPageHeading() {
+  const today = new Date().toLocaleDateString("en-GB", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  });
 
-export default function TasksPageHeading({ taskCount, onOpen } : TasksPageHeadingProps) {
-    return (
-        <div className="flex items-start justify-between gap-4 p-3">
-            <div className="flex flex-col gap-1">
-                <h1 className="text-3xl md:text-4xl text-(--text-primary)">
-                    Welcome <span className="font-serif text-(--accent)">back</span>.
-                </h1>
-                <p className="text-sm text-(--text-secondary)">
-                    {taskCount === 0 ? "You're all caught up for today." : 
-                    <>You have <span className="text-(--accent)">{taskCount}</span> active {taskCount === 1 ? "task" : "tasks"} for today.</>}
-                </p>
-            </div>
-            <div>
-                <Button onClick={onOpen} className="bg-(--accent-soft) text-(--accent) p-4">
-                    <Plus />
-                    New Task
-                </Button>
-            </div>
-        </div>
-    )
+  return (
+    <div className="flex items-end justify-between gap-4">
+      <div>
+        <h1 className="text-4xl leading-none">Tasks</h1>
+        <p className="mt-1 text-(--text-secondary)">{today}</p>
+      </div>
+      <p lang="bn" className="text-xl font-semibold text-(--accent)">
+        দিনের কাজ
+      </p>
+    </div>
+  );
 }
