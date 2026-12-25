@@ -10,7 +10,9 @@ import DailyRoutinesCard from "./components/DailyRoutinesCard/DailyRoutinesCard"
 import { AnimatePresence } from "framer-motion";
 import { SuccessAlert } from "@/hooks/Alert/SuccessAlert";
 import { ErrorAlert } from "@/hooks/Alert/ErrorAlert";
-import TaskProgressCircle from "./components/TaskProgressCircle/TaskProgressCircle";
+import SunProgress from "./components/SunProgress";
+import { Button } from "@/components/ui/button";
+import { Plus } from "lucide-react";
 
 export default function TasksPage(){
     const [alertType, setAlertType] = useState<"success" | "error" | null>(null);
@@ -41,25 +43,22 @@ export default function TasksPage(){
     const handleDelete = (id: string) => remove(id);
     return (
         <>
-            <TasksPageHeading taskCount={pendingTasks.length} onOpen={() => setModalOpen(true)} />
-            <div className="p-3 grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-3 items-start">
-                {/* Left column */}
-                <div className="flex flex-col gap-3">
-                <ActiveTasksCard tasks={pendingTasks} isLoading={isLoading} onToggle={handleToggle} onDelete={handleDelete} />
-                    {/* Mobile only */}
-                    <div className="lg:hidden mt-6 pb-3"> <TaskProgressCircle /> </div>
-                <CompletedTasksCard tasks={completedTasks} onToggle={handleToggle} />
-                </div>
-                {/* Right column */}
-                <div className="hidden lg:block">
-                    <TaskProgressCircle />
-                    <DailyRoutinesCard onSuccess={() => setAlertType("success")} onError={() => setAlertType("error")} />
-                </div>
-            </div>
-            {/* Mobile only */}
-            <div className="lg:hidden px-3 pb-3">
+            <div className="mx-auto max-w-md px-5">
+                <TasksPageHeading />
+                <SunProgress done={completedTasks.length} total={tasks.length} />
+
+                <Button
+                    onClick={() => setModalOpen(true)}
+                    className="mt-4 h-12 w-full rounded-full bg-(--accent) text-base font-bold text-(--on-accent)"
+                >
+                    <Plus />New Task
+                </Button>
+
                 <DailyRoutinesCard onSuccess={() => setAlertType("success")} onError={() => setAlertType("error")} />
+                <ActiveTasksCard tasks={pendingTasks} isLoading={isLoading} onToggle={handleToggle} onDelete={handleDelete} />
+                <CompletedTasksCard tasks={completedTasks} onToggle={handleToggle} />
             </div>
+
             <AddTaskModal open={modalOpen} onClose={() => setModalOpen(false)}
             onSuccess={() => setAlertType("success")} onError={() => setAlertType("error")} />
 

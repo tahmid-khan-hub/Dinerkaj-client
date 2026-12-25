@@ -18,12 +18,6 @@ export interface TaskForm {
   due_date: string;
 };
 
-// Tasks heading
-export interface TasksPageHeadingProps {
-  taskCount: number;
-  onOpen: () => void;
-}
-
 // Add task modal
 export interface AddTaskModalProps {
   open: boolean;
