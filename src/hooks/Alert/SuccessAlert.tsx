@@ -17,7 +17,7 @@ export function SuccessAlert({ title, description, onClose, }: {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 50 }}
       transition={{ duration: 0.3 }}
-      className="fixed bottom-6 right-6 z-50"
+      className="fixed bottom-20 right-6 z-50"
     >
       <Alert className="w-80 bg-(--bg-surface) border border-(--accent)/40">
         <CheckCircle2Icon className="mt-0.5 text-(--accent)" />
