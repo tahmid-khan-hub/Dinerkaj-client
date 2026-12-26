@@ -1,4 +1,3 @@
-import './App.css'
 import AppShell from './components/layout/AppShell'
 import { Routes, Route, Navigate } from 'react-router'
 import TasksPage from './pages/Tasks/Tasks'
