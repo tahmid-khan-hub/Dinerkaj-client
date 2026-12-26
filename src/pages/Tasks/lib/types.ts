@@ -46,6 +46,7 @@ export interface RecurringTask {
   description: string;
   priority: Priority;
   created_at: string;
+  last_done?: string; // the day it was last ticked,
 }
 
 export interface RecurringTaskForm {
