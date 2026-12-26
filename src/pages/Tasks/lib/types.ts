@@ -9,6 +9,7 @@ export interface Task {
   due_date?: string | null;
   status: "pending" | "completed";
   completed_at?: string | null;
+    created_at: string;
 }
 
 export interface TaskForm {
