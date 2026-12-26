@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { deleteTask, getTasks, toggleTask } from "@/lib/storage";
+import { deleteTask, getTasks, toggleTask } from "./lib/taskStorage";
 import TasksPageHeading from "./components/TasksPageHeading";
 import type { Task } from "./lib/types";
 import { useState } from "react";

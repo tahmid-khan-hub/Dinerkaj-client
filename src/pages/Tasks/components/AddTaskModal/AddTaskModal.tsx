@@ -2,7 +2,7 @@ import { Dialog } from "@/components/ui/dialog";
 import type { AddTaskModalProps, TaskForm } from "../../lib/types";
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { createTask } from "@/lib/storage";
+import { createTasks } from "../../lib/taskStorage";
 import ModalContent from "../ModalContent";
 
 export default function AddTaskModal({ open, onClose, onSuccess, onError } : AddTaskModalProps) {
@@ -17,7 +17,7 @@ export default function AddTaskModal({ open, onClose, onSuccess, onError } : Add
     const [formData, setFormData] = useState<TaskForm>(initialForm);
 
     const { mutate, isPending } = useMutation({
-        mutationFn: createTask,
+        mutationFn: createTasks,
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["tasks"] })
             handleClose()
