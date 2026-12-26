@@ -1,9 +1,10 @@
+import { Check } from "lucide-react";
+import { useState } from "react";
 import { cn } from "@/lib/utils";
 import type { Task } from "../lib/types";
-import { CheckCircle2, Circle, Trash2 } from "lucide-react";
-import { useState } from "react";
-import DeleteDialog from "./DeleteDialog";
 import { formatDueDate } from "../lib/utils";
+import PriorityBars from "./PriorityBars";
+import TaskDetails from "./TaskDetails";
 
 interface TaskItemProps {
   task: Task;
@@ -12,76 +13,69 @@ interface TaskItemProps {
 }
 
 export default function TaskItem({ task, onToggle, onDelete }: TaskItemProps) {
-   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [ticking, setTicking] = useState(false);
+
   const isCompleted = task.status === "completed";
+  const showTick = isCompleted || ticking;
+
+  // Show the tick for a moment before the task moves to the completed list
+  const handleTick = () => {
+    if (ticking) return;
+    if (isCompleted) return onToggle(task.id);
+    setTicking(true);
+    setTimeout(() => onToggle(task.id), 500);
+  };
 
   return (
-    <div
-      className={cn(
-        "group flex items-start gap-3 px-4 py-3 rounded-lg border transition-all duration-200",
-        isCompleted
-          ? "border-transparent opacity-60"
-          : "border-transparent hover:border-(--border) hover:bg-(--bg-elevated)",
-      )}
-    >
-      {/* Checkbox */}
-      <button onClick={() => onToggle(task.id)} className="mt-0.5 shrink-0">
-        {isCompleted ? (
-          <CheckCircle2 className="w-5 h-5 text-(--accent)" />
-        ) : (
-          <Circle className="w-5 h-5 text-(--text-muted) group-hover:text-(--accent) transition-colors duration-150" />
-        )}
-      </button>
-
-      {/* Content */}
-      <div className="flex flex-col gap-0.5 flex-1 min-w-0">
-        <span
-          className={cn(
-            "text-sm font-medium leading-snug truncate transition-colors duration-150",
-            isCompleted
-              ? "line-through text-(--text-muted)"
-              : "text-(--text-primary)",
-          )}
+    <div className="rounded-[20px] bg-(--bg-surface)">
+      <div className="flex min-h-16 items-center">
+        <button
+          type="button"
+          onClick={handleTick}
+          aria-label={`${isCompleted ? "Mark not done" : "Mark done"}: ${task.title}`}
+          className="grid h-15 w-14 shrink-0 place-items-center"
         >
-          {task.title}
-        </span>
-
-        {/* Meta */}
-        <div className="flex items-center gap-2 mt-0.5">
-          <span className="text-xs text-(--text-muted) capitalize">
-            {task.priority}
+          <span
+            className={cn(
+              "grid size-7 place-items-center rounded-full border-[2.5px] border-(--accent) transition duration-200",
+              showTick && "bg-(--accent)",
+            )}
+          >
+            {showTick && (
+              <Check
+                className="size-4.5 text-(--on-accent)"
+                strokeWidth={3.5}
+              />
+            )}
           </span>
-          {task.due_date && !isCompleted && (
-            <>
-              <span className="text-xs text-(--text-muted)">·</span>
-              <span className="text-xs text-(--text-muted)">
-                Due {formatDueDate(task.due_date)}
-              </span>
-            </>
-          )}
-          {isCompleted && task.completed_at && (
-            <>
-              <span className="text-xs text-(--text-muted)">·</span>
-              <span className="text-xs text-(--text-muted)">Completed</span>
-            </>
-          )}
-        </div>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          className="flex min-w-0 flex-1 items-center gap-3 py-3 pr-4 text-left"
+        >
+          <span className="min-w-0 flex-1">
+            <span
+              className={cn(
+                "block text-[17px] leading-snug font-semibold wrap-break-word",
+                showTick && "text-(--text-muted) line-through",
+              )}
+            >
+              {task.title}
+            </span>
+            <span className="block text-sm text-(--text-secondary)">
+              <span className="capitalize">{task.priority}</span>
+              {task.due_date && `, due ${formatDueDate(task.due_date)}`}
+            </span>
+          </span>
+          <PriorityBars priority={task.priority} />
+        </button>
       </div>
 
-      {/* Delete button */}
-      {!isCompleted && onDelete && (
-        <button
-          onClick={() => setConfirmOpen(true)}
-          className="opacity-0 group-hover:opacity-100 transition-opacity mt-1 p-1 rounded text-(--text-muted) hover:text-red-400 hover:bg-(--bg-surface) shrink-0"
-          aria-label={`Delete ${task.title}`}>
-          <Trash2 className="w-4 h-4" />
-        </button>
-      )}
-
-      <DeleteDialog open={confirmOpen} title="Remove task?" description={`"${task.title}" will be permanently removed from today's list.`}
-      isPending={false}
-      onConfirm={() => { onDelete?.(task.id); setConfirmOpen(false); }}
-      onCancel={() => setConfirmOpen(false)} />
+      {open && <TaskDetails task={task} onDelete={onDelete} />}
     </div>
   );
 }
