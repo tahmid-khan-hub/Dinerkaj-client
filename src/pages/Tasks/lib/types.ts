@@ -9,7 +9,7 @@ export interface Task {
   due_date?: string | null;
   status: "pending" | "completed";
   completed_at?: string | null;
-    created_at: string;
+  created_at: string
 }
 
 export interface TaskForm {
@@ -42,13 +42,10 @@ export interface ModalContentProps {
 // Recurring tasks
 export interface RecurringTask {
   id: string;
-  user_id: string;
   title: string;
-  description: string | null;
+  description: string;
   priority: Priority;
-  last_generated: string | null;
   created_at: string;
-  updated_at: string;
 }
 
 export interface RecurringTaskForm {
