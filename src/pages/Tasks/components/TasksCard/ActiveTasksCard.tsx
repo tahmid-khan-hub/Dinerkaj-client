@@ -12,7 +12,7 @@ export default function ActiveTasksCard({ tasks, isLoading, onToggle, onDelete }
                 Active Tasks
             </h2>
         </div>
-        <div className="rounded-xl border border-(--border) bg-(--bg-surface) p-3 flex flex-col gap-2">
+        <div className="flex flex-col gap-2">
             {isLoading
             ? <TasksCardSkeleton />
             : tasks.length === 0

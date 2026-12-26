@@ -11,7 +11,7 @@ export default function CompletedTasksCard({ tasks, onToggle, }: CompletedTasksC
           Completed Today
         </h2>
       </div>
-      <div className="rounded-xl border border-(--border) bg-(--bg-surface) p-4 flex flex-col gap-2">
+      <div className="flex flex-col gap-2">
         {tasks.length === 0
           ? <TasksCardEmptyState type="completed" />
           : tasks.map(task => (
