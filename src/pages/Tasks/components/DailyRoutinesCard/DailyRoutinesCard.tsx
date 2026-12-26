@@ -1,63 +1,79 @@
-import { useQuery } from "@tanstack/react-query"
-import { getRoutines } from "../../lib/routineStorage";
-import { Repeat } from "lucide-react";
-import { useState } from "react"
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Plus } from "lucide-react";
+import { useState } from "react";
+import { useToday } from "@/hooks/useToday";
+import { getRoutines, toggleRoutine } from "../../lib/routineStorage";
+import type { DailyRoutinesCardProps } from "../../lib/types";
 import AddRecurringTaskModal from "../AddRecurringTaskModal/AddRecurringTaskModal";
-import DailyRoutineItem from "./DailyRoutineItem";
-import type { DailyRoutinesCardProps, RecurringTask } from "../../lib/types";
-import DailyRoutinesEmptyState from "./DailyRoutinesEmptyState";
 import DailyRoutinesListModal from "./DailyRoutinesListModal";
+import RoutineCircle from "./RoutineCircle";
 
-export default function DailyRoutinesCard({ onSuccess, onError } : DailyRoutinesCardProps) {
-    const [addOpenModal, setAddOpenModal] = useState(false)
-    const [listModalOpen, setListModalOpen] = useState(false)
+export default function DailyRoutinesCard({ onSuccess, onError }: DailyRoutinesCardProps) {
+    const [addOpen, setAddOpen] = useState(false);
+    const [listOpen, setListOpen] = useState(false);
+    const today = useToday();
+    const queryClient = useQueryClient();
 
     const { data: routines = [] } = useQuery({
         queryKey: ["recurring-tasks"],
         queryFn: getRoutines,
     });
 
-    const preview = routines.slice(0, 3);
+    const { mutate: toggle } = useMutation({
+        mutationFn: toggleRoutine,
+        onSuccess: () => queryClient.invalidateQueries({ queryKey: ["recurring-tasks"] }),
+    });
+
     return (
-        <>
-            <div className="mt-5">
-                <h2 className="font-medium text-(--text-secondary) uppercase tracking-wide px-2 mb-4"> Daily Routines </h2>
-            </div>
-            <div className="rounded-xl border border-(--border) bg-(--bg-surface) p-4 flex flex-col gap-3">
-                {/* Header */}
-                <div className="flex items-center gap-2">
-                    <Repeat className="w-4 h-4 text-(--accent)" />
-                    <span className="text-sm font-medium text-(--text-primary)">Auto-added every day</span>
-                </div>
-                {/* Content */}
-                {routines.length === 0 ? 
-                    <DailyRoutinesEmptyState onAdd={() => setAddOpenModal(true)} />
-                    : 
-                    <>
-                        <div className="flex flex-col gap-1">
-                            {preview.map((routine: RecurringTask) => (
-                                <DailyRoutineItem key={routine.id} routine={routine} />
-                            ))}
-                        </div>
-                        <button
-                        onClick={() => setListModalOpen(true)}
-                        className="text-xs text-(--accent) hover:text-(--accent)/70 transition-colors text-left"
-                        >
-                            {routines.length > 3 ? `See all ${routines.length} routines →`
-                            : "Manage routines →"}
-                        </button>
-                    </>
-                }
+        <section>
+            <div className="mt-5 mb-2 flex min-h-11 items-center justify-between">
+                <h2 className="text-lg font-bold">Every day</h2>
+                {routines.length > 0 && (
+                    <button
+                        type="button"
+                        onClick={() => setListOpen(true)}
+                        className="min-h-11 pl-4 font-semibold text-(--accent)"
+                    >
+                        Manage
+                    </button>
+                )}
             </div>
 
-            <AddRecurringTaskModal open={addOpenModal} onClose={() => setAddOpenModal(false)}
-            onSuccess={onSuccess} onError={onError} />
-            <DailyRoutinesListModal
-                open={listModalOpen}
-                onClose={() => setListModalOpen(false)}
-                routines={routines}
-                onAdd={() => { setListModalOpen(false); setAddOpenModal(true); }}
+            <div className="grid grid-cols-4 gap-x-2 gap-y-4">
+                {routines.map((routine) => (
+                    <RoutineCircle
+                        key={routine.id}
+                        title={routine.title}
+                        done={routine.last_done === today}
+                        onToggle={() => toggle(routine.id)}
+                    />
+                ))}
+
+                <button
+                    type="button"
+                    onClick={() => setAddOpen(true)}
+                    aria-label="Add a daily routine"
+                    className="group flex flex-col items-center gap-1.5"
+                >
+                    <span className="grid size-15 place-items-center rounded-full border-2 border-dashed border-white/30 text-(--accent) transition duration-200 group-active:scale-90">
+                        <Plus size={26} />
+                    </span>
+                    <span className="text-sm leading-tight text-(--text-secondary)">Add</span>
+                </button>
+            </div>
+
+            <AddRecurringTaskModal
+                open={addOpen}
+                onClose={() => setAddOpen(false)}
+                onSuccess={onSuccess}
+                onError={onError}
             />
-        </>
-    )
+            <DailyRoutinesListModal
+                open={listOpen}
+                onClose={() => setListOpen(false)}
+                routines={routines}
+                onAdd={() => { setListOpen(false); setAddOpen(true); }}
+            />
+        </section>
+    );
 }
