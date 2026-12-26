@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query"
-import { getRoutines } from "@/lib/storage";
+import { getRoutines } from "../../lib/routineStorage";
 import { Repeat } from "lucide-react";
 import { useState } from "react"
 import AddRecurringTaskModal from "../AddRecurringTaskModal/AddRecurringTaskModal";

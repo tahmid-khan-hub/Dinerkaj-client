@@ -5,7 +5,7 @@ import DailyRoutineItem from "./DailyRoutineItem";
 import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { deleteRoutine } from "@/lib/storage";
+import { deleteRoutine } from "../../lib/routineStorage";
 import { useState } from "react";
 import DeleteDialog from "../DeleteDialog";
 
