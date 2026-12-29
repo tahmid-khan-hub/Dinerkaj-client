@@ -2,6 +2,8 @@ import { useDayPart } from "@/hooks/useDayPart";
 import DaySun from "./Sky/DaySun";
 import EveningGlow from "./Sky/EveningGlow";
 import EveningSun from "./Sky/EveningSun";
+import NightMoon from "./Sky/NightMoon";
+import NightStars from "./Sky/NightStars";
 
 interface SunProgressProps {
   done: number;
@@ -14,7 +16,7 @@ const motion =
 const looks = {
   day: { Body: DaySun, line: "var(--accent)" },
   evening: { Body: EveningSun, line: "#FF8A4A" },
-  night: { Body: DaySun, line: "var(--accent)" }, // the moon comes in the next step
+  night: { Body: NightMoon, line: "#FFF1BF" },
 };
 
 export default function SunProgress({ done, total }: SunProgressProps) {
@@ -40,6 +42,7 @@ export default function SunProgress({ done, total }: SunProgressProps) {
 
         <g clipPath="url(#sky)">
           {dayPart === "evening" && <EveningGlow />}
+          {dayPart === "night" && <NightStars progress={progress} />}
 
           {/* Dotted path the sun or moon will follow */}
           <path
