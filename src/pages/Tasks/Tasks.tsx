@@ -11,8 +11,7 @@ import { AnimatePresence } from "framer-motion";
 import { SuccessAlert } from "@/hooks/Alert/SuccessAlert";
 import { ErrorAlert } from "@/hooks/Alert/ErrorAlert";
 import SunProgress from "./components/SunProgress";
-import { Button } from "@/components/ui/button";
-import { Plus } from "lucide-react";
+import AddButton from "@/components/layout/AddButton";
 import { useToday } from "@/hooks/useToday";
 import { getDayProgress } from "./lib/dayProgress";
 import { getRoutines } from "./lib/routineStorage";
@@ -58,17 +57,12 @@ export default function TasksPage(){
                 <TasksPageHeading />
                 <SunProgress done={progress.done} total={progress.total} />
 
-                <Button
-                    onClick={() => setModalOpen(true)}
-                    className="mt-4 h-12 w-full rounded-full bg-(--accent) text-base font-bold text-(--on-accent)"
-                >
-                    <Plus />New Task
-                </Button>
-
                 <DailyRoutinesCard onSuccess={() => setAlertType("success")} onError={() => setAlertType("error")} />
                 <ActiveTasksCard groups={groups} isLoading={isLoading} onToggle={handleToggle} onDelete={handleDelete} />
                 <CompletedTasksCard tasks={groups.completedToday} onToggle={handleToggle} />
             </div>
+
+            <AddButton label="Add a task" onClick={() => setModalOpen(true)} />
 
             <AddTaskModal open={modalOpen} onClose={() => setModalOpen(false)}
             onSuccess={() => setAlertType("success")} onError={() => setAlertType("error")} />
