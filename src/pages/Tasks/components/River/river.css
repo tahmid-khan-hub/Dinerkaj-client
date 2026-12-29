@@ -1,0 +1,114 @@
+/* Water and boat colours for each part of the day */
+.river {
+  --water-back: #1C3E4C;
+  --water-middle: #235363;
+  --water-front: #17313D;
+  --shine: #FFD21F;
+  --hull: #A4582A;
+  --hull-dark: #7A3D1B;
+  --roof: #E3B565;
+  --roof-line: #A97B35;
+  --boatman: #F6F5F0;
+}
+
+.river[data-time="evening"] {
+  --water-back: #5A2B3C;
+  --water-middle: #7D3A40;
+  --water-front: #3C2030;
+  --shine: #FF9A55;
+  --hull: #4A2320;
+  --hull-dark: #33161A;
+  --roof: #8C4A35;
+  --roof-line: #4A2320;
+  --boatman: #2A1218;
+}
+
+.river[data-time="night"] {
+  --water-back: #1D2740;
+  --water-middle: #26334F;
+  --water-front: #182034;
+  --shine: #FFF1BF;
+  --hull: #5B4030;
+  --hull-dark: #3D2A20;
+  --roof: #8E744B;
+  --roof-line: #54422A;
+  --boatman: #B9B9C2;
+}
+
+/* Soft side edges on a laptop, where the page is wider than a phone */
+@media (min-width: 449px) {
+  .river {
+    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  }
+}
+
+/* One wave is 120px long, so moving by 120px repeats without a jump */
+.river-wave {
+  animation: river-flow 7s linear infinite;
+  will-change: transform;
+}
+
+.river-wave-back {
+  animation-duration: 11s;
+  animation-direction: reverse;
+}
+
+.river-shine {
+  animation: river-shine 2.6s ease-in-out infinite alternate;
+}
+
+/* The boat starts part of the way across, so it shows right away */
+.river-sail {
+  animation: river-sail 46s linear -19s infinite;
+  will-change: transform;
+}
+
+.river-boat {
+  transform-origin: 50% 85%;
+  animation: river-bob 3.4s ease-in-out infinite alternate;
+}
+
+.river-oar {
+  transform-origin: 18px 22px;
+  animation: river-oar 2.4s ease-in-out infinite alternate;
+}
+
+.river-lamp {
+  animation: river-lamp 1.9s ease-in-out infinite alternate;
+}
+
+@keyframes river-flow {
+  to { transform: translateX(-120px); }
+}
+
+@keyframes river-shine {
+  from { transform: scaleX(0.35); opacity: 0.35; }
+  to { transform: scaleX(1); opacity: 0.9; }
+}
+
+@keyframes river-sail {
+  from { transform: translateX(-26%); }
+  to { transform: translateX(102%); }
+}
+
+@keyframes river-bob {
+  from { transform: translateY(-1.5px) rotate(-2.2deg); }
+  to { transform: translateY(2px) rotate(2deg); }
+}
+
+@keyframes river-oar {
+  from { transform: rotate(-9deg); }
+  to { transform: rotate(13deg); }
+}
+
+@keyframes river-lamp {
+  from { opacity: 0.16; }
+  to { opacity: 0.34; }
+}
+
+/* Hold still when the phone is set to reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .river * {
+    animation-play-state: paused !important;
+  }
+}
