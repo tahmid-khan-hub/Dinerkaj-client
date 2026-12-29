@@ -24,7 +24,11 @@ export default function TaskItem({ task, onToggle, onDelete }: TaskItemProps) {
     if (ticking) return;
     if (isCompleted) return onToggle(task.id);
     setTicking(true);
-    setTimeout(() => onToggle(task.id), 500);
+    setTimeout(() => {
+      onToggle(task.id);
+      // Still here after a moment? Then saving failed, so remove the tick
+      setTimeout(() => setTicking(false), 500);
+    }, 500);
   };
 
   return (

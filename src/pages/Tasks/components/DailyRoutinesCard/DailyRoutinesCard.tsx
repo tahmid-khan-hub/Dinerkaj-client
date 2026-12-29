@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
-import { useState } from "react";
+import { useCallback, useState } from "react";
+import Toast, { type ToastMessage } from "@/components/ui/toast";
 import { useToday } from "@/hooks/useToday";
 import { getRoutines, toggleRoutine } from "../../lib/routineStorage";
 import type { DailyRoutinesCardProps } from "../../lib/types";
@@ -11,6 +12,8 @@ import RoutineCircle from "./RoutineCircle";
 export default function DailyRoutinesCard({ onSuccess, onError }: DailyRoutinesCardProps) {
     const [addOpen, setAddOpen] = useState(false);
     const [listOpen, setListOpen] = useState(false);
+    const [error, setError] = useState<ToastMessage | null>(null);
+    const clearError = useCallback(() => setError(null), []);
     const today = useToday();
     const queryClient = useQueryClient();
 
@@ -22,6 +25,7 @@ export default function DailyRoutinesCard({ onSuccess, onError }: DailyRoutinesC
     const { mutate: toggle } = useMutation({
         mutationFn: toggleRoutine,
         onSuccess: () => queryClient.invalidateQueries({ queryKey: ["recurring-tasks"] }),
+        onError: () => setError({ type: "error", text: "Couldn't update. Please try again." }),
     });
 
     return (
@@ -74,6 +78,7 @@ export default function DailyRoutinesCard({ onSuccess, onError }: DailyRoutinesC
                 routines={routines}
                 onAdd={() => { setListOpen(false); setAddOpen(true); }}
             />
+            <Toast message={error} onClose={clearError} />
         </section>
     );
 }

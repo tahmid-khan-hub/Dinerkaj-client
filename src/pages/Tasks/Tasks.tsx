@@ -33,11 +33,16 @@ export default function TasksPage(){
     const groups = groupTasks(tasks, today);
     const progress = getDayProgress(groups, routines, today);
 
+    const showSuccess = (text: string) => setMessage({ type: "success", text });
+    const showError = (text: string) => setMessage({ type: "error", text });
+    const closeMessage = useCallback(() => setMessage(null), []);
+
     const { mutate: toggle } = useMutation({
         mutationFn: toggleTask,
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["tasks"] })
         },
+        onError: () => showError("Couldn't update the task. Please try again."),
     })
 
     const { mutate: remove } = useMutation({
@@ -45,11 +50,8 @@ export default function TasksPage(){
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["tasks"] });
         },
+        onError: () => showError("Couldn't delete the task. Please try again."),
     })
-
-    const showSuccess = (text: string) => setMessage({ type: "success", text });
-    const showError = (text: string) => setMessage({ type: "error", text });
-    const closeMessage = useCallback(() => setMessage(null), []);
 
     const handleToggle = (id: string) => { toggle(id) }
     const handleDelete = (id: string) => remove(id);
