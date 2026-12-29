@@ -2,14 +2,12 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { deleteTask, getTasks, toggleTask } from "./lib/taskStorage";
 import TasksPageHeading from "./components/TasksPageHeading";
 import type { Task } from "./lib/types";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import AddTaskModal from "./components/AddTaskModal/AddTaskModal";
 import ActiveTasksCard from "./components/TasksCard/ActiveTasksCard";
 import CompletedTasksCard from "./components/TasksCard/CompletedTasksCard";
 import DailyRoutinesCard from "./components/DailyRoutinesCard/DailyRoutinesCard";
-import { AnimatePresence } from "framer-motion";
-import { SuccessAlert } from "@/hooks/Alert/SuccessAlert";
-import { ErrorAlert } from "@/hooks/Alert/ErrorAlert";
+import Toast, { type ToastMessage } from "@/components/ui/toast";
 import SunProgress from "./components/SunProgress";
 import AddButton from "@/components/layout/AddButton";
 import { useToday } from "@/hooks/useToday";
@@ -18,7 +16,7 @@ import { getRoutines } from "./lib/routineStorage";
 import { groupTasks } from "./lib/taskGroups";
 
 export default function TasksPage(){
-    const [alertType, setAlertType] = useState<"success" | "error" | null>(null);
+    const [message, setMessage] = useState<ToastMessage | null>(null);
     const [modalOpen, setModalOpen] = useState(false);
     const queryClient = useQueryClient();
     const { data: tasks = [], isLoading } = useQuery<Task[]>({
@@ -49,6 +47,10 @@ export default function TasksPage(){
         },
     })
 
+    const showSuccess = (text: string) => setMessage({ type: "success", text });
+    const showError = (text: string) => setMessage({ type: "error", text });
+    const closeMessage = useCallback(() => setMessage(null), []);
+
     const handleToggle = (id: string) => { toggle(id) }
     const handleDelete = (id: string) => remove(id);
     return (
@@ -57,33 +59,24 @@ export default function TasksPage(){
                 <TasksPageHeading />
                 <SunProgress done={progress.done} total={progress.total} />
 
-                <DailyRoutinesCard onSuccess={() => setAlertType("success")} onError={() => setAlertType("error")} />
+                <DailyRoutinesCard
+                    onSuccess={() => showSuccess("Daily routine added")}
+                    onError={() => showError("Couldn't add the routine. Please try again.")}
+                />
                 <ActiveTasksCard groups={groups} isLoading={isLoading} onToggle={handleToggle} onDelete={handleDelete} />
                 <CompletedTasksCard tasks={groups.completedToday} onToggle={handleToggle} />
             </div>
 
             <AddButton label="Add a task" onClick={() => setModalOpen(true)} />
 
-            <AddTaskModal open={modalOpen} onClose={() => setModalOpen(false)}
-            onSuccess={() => setAlertType("success")} onError={() => setAlertType("error")} />
+            <AddTaskModal
+                open={modalOpen}
+                onClose={() => setModalOpen(false)}
+                onSuccess={() => showSuccess("Task added")}
+                onError={() => showError("Couldn't add the task. Please try again.")}
+            />
 
-            {/* Alerts */}
-            <AnimatePresence>
-                {alertType === "success" && (
-                    <SuccessAlert
-                        title="Done!"
-                        description="Your task has been added successfully."
-                        onClose={() => setAlertType(null)}
-                    />
-                )}
-                {alertType === "error" && (
-                    <ErrorAlert
-                        title="Something went wrong"
-                        description="Failed to add task. Please try again."
-                        onClose={() => setAlertType(null)}
-                    />
-                )}
-            </AnimatePresence>
+            <Toast message={message} onClose={closeMessage} />
         </>
     )
 }
