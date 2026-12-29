@@ -1,4 +1,5 @@
 import { useDayPart } from "@/hooks/useDayPart";
+import River from "./River/River";
 import DaySun from "./Sky/DaySun";
 import EveningGlow from "./Sky/EveningGlow";
 import EveningSun from "./Sky/EveningSun";
@@ -31,67 +32,68 @@ export default function SunProgress({ done, total }: SunProgressProps) {
   else if (left === 0) message = "All done today";
 
   return (
-    <div className="relative mx-auto mt-3 max-w-87.5">
-      <svg viewBox="0 0 350 200" className="block w-full" aria-hidden="true">
-        <defs>
-          {/* Hides everything below the horizon line */}
-          <clipPath id="sky">
-            <rect width="350" height="180" />
-          </clipPath>
-        </defs>
+    <>
+      <div className="relative mx-auto mt-3 max-w-87.5">
+        <svg viewBox="0 0 350 180" className="block w-full" aria-hidden="true">
+          <defs>
+            {/* Hides everything below the horizon line */}
+            <clipPath id="sky">
+              <rect width="350" height="180" />
+            </clipPath>
+          </defs>
 
-        <g clipPath="url(#sky)">
-          {dayPart === "evening" && <EveningGlow />}
-          {dayPart === "night" && <NightStars progress={progress} />}
+          <g clipPath="url(#sky)">
+            {dayPart === "evening" && <EveningGlow />}
+            {dayPart === "night" && <NightStars progress={progress} />}
 
-          {/* Dotted path the sun or moon will follow */}
-          <path
-            d="M40 180 A135 135 0 0 1 310 180"
-            fill="none"
-            stroke="rgba(255,255,255,.16)"
-            strokeWidth="4"
-            strokeDasharray="1 11"
-            strokeLinecap="round"
-          />
-          {/* Coloured line behind it */}
-          <path
-            d="M40 180 A135 135 0 0 1 310 180"
-            fill="none"
-            stroke={line}
-            strokeWidth="6"
-            pathLength="100"
-            className={`transition-[stroke-dasharray] ${motion}`}
-            style={{ strokeDasharray: `${progress * 100} 200` }}
-          />
-          {/* The outer group moves it, the inner group keeps it upright */}
-          <g
-            className={`transition-transform ${motion}`}
-            style={{
-              transform: `rotate(${progress * 180}deg)`,
-              transformOrigin: "175px 180px",
-            }}
-          >
+            {/* Dotted path the sun or moon will follow */}
+            <path
+              d="M40 180 A135 135 0 0 1 310 180"
+              fill="none"
+              stroke="rgba(255,255,255,.16)"
+              strokeWidth="4"
+              strokeDasharray="1 11"
+              strokeLinecap="round"
+            />
+            {/* Coloured line behind it */}
+            <path
+              d="M40 180 A135 135 0 0 1 310 180"
+              fill="none"
+              stroke={line}
+              strokeWidth="6"
+              pathLength="100"
+              className={`transition-[stroke-dasharray] ${motion}`}
+              style={{ strokeDasharray: `${progress * 100} 200` }}
+            />
+            {/* The outer group moves it, the inner group keeps it upright */}
             <g
               className={`transition-transform ${motion}`}
               style={{
-                transform: `rotate(${progress * -180}deg)`,
-                transformOrigin: "40px 180px",
+                transform: `rotate(${progress * 180}deg)`,
+                transformOrigin: "175px 180px",
               }}
             >
-              <Body />
+              <g
+                className={`transition-transform ${motion}`}
+                style={{
+                  transform: `rotate(${progress * -180}deg)`,
+                  transformOrigin: "40px 180px",
+                }}
+              >
+                <Body />
+              </g>
             </g>
           </g>
-        </g>
+        </svg>
 
-        {/* Horizon */}
-        <path d="M0 181 H350" stroke="rgba(255,255,255,.28)" strokeWidth="2" />
-      </svg>
-
-      <div className="absolute inset-x-[25%] bottom-[11%] text-center">
-        <p className="text-6xl leading-[.9] font-extrabold tabular-nums">{done}</p>
-        <p className="text-[17px] font-semibold">of {total} done</p>
-        <p className="text-[15px] text-(--text-secondary)">{message}</p>
+        <div className="absolute inset-x-[25%] bottom-0.5 text-center">
+          <p className="text-6xl leading-[.9] font-extrabold tabular-nums">{done}</p>
+          <p className="text-[17px] font-semibold">of {total} done</p>
+          <p className="text-[15px] text-(--text-secondary)">{message}</p>
+        </div>
       </div>
-    </div>
+
+      <River progress={progress} />
+    </>
   );
 }
