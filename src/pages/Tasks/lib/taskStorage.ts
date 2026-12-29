@@ -18,6 +18,16 @@ export async function createTasks(form: TaskForm): Promise<void> {
     })
 }
 
+export async function updateTask(id: string, form: TaskForm): Promise<void> {
+    const updated = await db.tasks.update(id, {
+        title: form.title,
+        description: form.description,
+        priority: form.priority,
+        due_date: form.due_date || null,
+    })
+    if (!updated) throw new Error("Task not found");
+}
+
 export async function toggleTask(id: string): Promise<void> {
     const task = await db.tasks.get(id)
     if (!task) throw new Error("Task not found");
