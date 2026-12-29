@@ -13,6 +13,9 @@ import { ErrorAlert } from "@/hooks/Alert/ErrorAlert";
 import SunProgress from "./components/SunProgress";
 import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
+import { useToday } from "@/hooks/useToday";
+import { getDayProgress } from "./lib/dayProgress";
+import { getRoutines } from "./lib/routineStorage";
 
 export default function TasksPage(){
     const [alertType, setAlertType] = useState<"success" | "error" | null>(null);
@@ -22,6 +25,14 @@ export default function TasksPage(){
         queryKey: ["tasks"],
         queryFn: getTasks,
     })
+
+    const { data: routines = [] } = useQuery({
+        queryKey: ["recurring-tasks"],
+        queryFn: getRoutines,
+    })
+
+    const today = useToday();
+    const progress = getDayProgress(tasks, routines, today);
 
     const { mutate: toggle } = useMutation({
         mutationFn: toggleTask,
@@ -45,7 +56,7 @@ export default function TasksPage(){
         <>
             <div className="mx-auto max-w-md px-5">
                 <TasksPageHeading />
-                <SunProgress done={completedTasks.length} total={tasks.length} />
+                <SunProgress done={progress.done} total={progress.total} />
 
                 <Button
                     onClick={() => setModalOpen(true)}

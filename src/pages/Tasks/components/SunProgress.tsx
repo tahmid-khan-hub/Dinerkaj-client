@@ -27,7 +27,7 @@ export default function SunProgress({ done, total }: SunProgressProps) {
   const left = total - done;
 
   let message = `${left} left today`;
-  if (total === 0) message = "Add your first task";
+  if (total === 0) message = "Nothing due today";
   else if (left === 0) message = "All done today";
 
   return (
