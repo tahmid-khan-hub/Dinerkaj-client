@@ -7,7 +7,7 @@ export default function CompletedTasksCard({ tasks, onToggle, }: CompletedTasksC
   return (
     <>
       <div>
-        <h2 className="font-medium text-(--text-secondary) uppercase tracking-wide px-2 my-3">
+        <h2 className="mt-6 mb-3 text-lg font-bold">
           Completed Today
         </h2>
       </div>

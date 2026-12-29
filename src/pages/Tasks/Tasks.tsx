@@ -16,6 +16,7 @@ import { Plus } from "lucide-react";
 import { useToday } from "@/hooks/useToday";
 import { getDayProgress } from "./lib/dayProgress";
 import { getRoutines } from "./lib/routineStorage";
+import { groupTasks } from "./lib/taskGroups";
 
 export default function TasksPage(){
     const [alertType, setAlertType] = useState<"success" | "error" | null>(null);
@@ -32,7 +33,8 @@ export default function TasksPage(){
     })
 
     const today = useToday();
-    const progress = getDayProgress(tasks, routines, today);
+    const groups = groupTasks(tasks, today);
+    const progress = getDayProgress(groups, routines, today);
 
     const { mutate: toggle } = useMutation({
         mutationFn: toggleTask,
@@ -48,8 +50,6 @@ export default function TasksPage(){
         },
     })
 
-    const pendingTasks = tasks.filter(task => task.status === 'pending');
-    const completedTasks = tasks.filter(task => task.status === 'completed');
     const handleToggle = (id: string) => { toggle(id) }
     const handleDelete = (id: string) => remove(id);
     return (
@@ -66,8 +66,8 @@ export default function TasksPage(){
                 </Button>
 
                 <DailyRoutinesCard onSuccess={() => setAlertType("success")} onError={() => setAlertType("error")} />
-                <ActiveTasksCard tasks={pendingTasks} isLoading={isLoading} onToggle={handleToggle} onDelete={handleDelete} />
-                <CompletedTasksCard tasks={completedTasks} onToggle={handleToggle} />
+                <ActiveTasksCard groups={groups} isLoading={isLoading} onToggle={handleToggle} onDelete={handleDelete} />
+                <CompletedTasksCard tasks={groups.completedToday} onToggle={handleToggle} />
             </div>
 
             <AddTaskModal open={modalOpen} onClose={() => setModalOpen(false)}

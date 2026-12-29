@@ -78,6 +78,9 @@ export interface TaskGroups {
 
 export interface ActiveTasksCardProps {
   groups: TaskGroups;
+  isLoading: boolean;
+  onToggle: (id: string) => void;
+  onDelete: (id: string) => void;
 }
 
 export interface CompletedTasksCardProps {

@@ -1,27 +1,19 @@
 import type { ActiveTasksCardProps } from "../../lib/types";
-import TaskItem from "../TaskItem";
+import TaskGroup from "./TaskGroup";
 import TasksCardEmptyState from "./TasksCardEmptyState";
 import TasksCardSkeleton from "./TasksCardSkeleton";
 
-export default function ActiveTasksCard({ tasks, isLoading, onToggle, onDelete }: ActiveTasksCardProps) {
-  
-  return (
-    <>
-        <div>
-            <h2 className="font-medium text-(--text-secondary) uppercase tracking-wide px-2 my-3">
-                Active Tasks
-            </h2>
-        </div>
-        <div className="flex flex-col gap-2">
-            {isLoading
-            ? <TasksCardSkeleton />
-            : tasks.length === 0
-                ? <TasksCardEmptyState type="active" />
-                : tasks.map(task => (
-                    <TaskItem key={task.id} task={task} onToggle={onToggle} onDelete={onDelete} />
-                ))
-            }
-        </div>
-    </>
-  );
+export default function ActiveTasksCard({ groups, isLoading, onToggle, onDelete }: ActiveTasksCardProps) {
+    const { overdue, today, later } = groups;
+
+    if (isLoading) return <TasksCardSkeleton />;
+    if (overdue.length + today.length + later.length === 0) return <TasksCardEmptyState type="active" />;
+
+    return (
+        <>
+            <TaskGroup title="Overdue" tasks={overdue} isOverdue onToggle={onToggle} onDelete={onDelete} />
+            <TaskGroup title="Today" tasks={today} onToggle={onToggle} onDelete={onDelete} />
+            <TaskGroup title="Later" tasks={later} onToggle={onToggle} onDelete={onDelete} />
+        </>
+    );
 }
