@@ -1,96 +1,90 @@
-import { Button } from "@/components/ui/button";
-import { DialogContent, DialogHeader, DialogTitle, } from "@/components/ui/dialog";
-import { CalendarDays, Loader2 } from "lucide-react";
+import { SheetContent, SheetTitle } from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
 import type { ModalContentProps } from "../lib/types";
 import { priorities } from "../lib/utils";
 
-export default function ModalContent({ formData, updateForm, handleClose, isPending, onSubmit, title, submitLabel, showDueDate = true } : ModalContentProps) {
-  return (
-    <DialogContent className="font-serif border-(--border) text-(--text-primary) bg-(--bg-surface)">
-      <DialogHeader>
-        <DialogTitle className="font-serif text-xl text-(--text-primary)"> {title ?? "New Task"} </DialogTitle>
-      </DialogHeader>
+export default function ModalContent({ formData, updateForm, handleClose, isPending, onSubmit, title, submitLabel,showDueDate = true, }: ModalContentProps) {
+  const canSave = formData.title.trim() !== "" && !isPending;
 
-      <div className="flex flex-col gap-4 mt-2">
-        {/* Title */}
-        <div className="flex flex-col gap-1.5">
-            <label className="text-xs text-(--text-secondary) uppercase tracking-wide">
-              Title <span className="text-(--accent)">*</span>
-            </label>
+  return (
+    <SheetContent
+      side="bottom"
+      showCloseButton={false}
+      aria-describedby={undefined}
+      className="mx-auto max-h-[90dvh] max-w-md overflow-y-auto rounded-t-4xl bg-(--bg-elevated) px-6 pt-6 pb-[calc(1.75rem+env(safe-area-inset-bottom))] text-base text-(--text-primary) duration-300 ease-out data-[side=bottom]:border-t-0 motion-reduce:transition-none starting:translate-y-full"
+    >
+      <form
+        onSubmit={(e) => {
+          e.preventDefault(); if (canSave) onSubmit();
+        }}
+      >
+        <div className="flex items-center justify-between">
+          <SheetTitle className="text-[26px] font-extrabold text-(--text-primary)">
+            {title ?? "New task"}
+          </SheetTitle>
+          <button
+            type="button"
+            onClick={handleClose}
+            className="h-11 pl-4 font-semibold text-(--text-secondary)">Cancel</button>
+        </div>
+
+        <input
+          type="text"
+          autoFocus
+          aria-label="Title"
+          placeholder="What needs doing?"
+          value={formData.title}
+          onChange={(e) => updateForm("title", e.target.value)}
+          className="mt-2 h-14 w-full border-b-2 border-(--accent) bg-transparent text-[22px] font-semibold outline-none placeholder:text-(--text-muted)"
+        />
+        <textarea
+          rows={2}
+          aria-label="Details"
+          placeholder="Details, if you need them"
+          value={formData.description}
+          onChange={(e) => updateForm("description", e.target.value)}
+          className="mt-3 w-full resize-none bg-transparent outline-none placeholder:text-(--text-muted)"
+        />
+
+        <p className="mt-2 mb-2 font-semibold">Priority</p>
+        <div className="grid grid-cols-3 gap-2">
+          {priorities.map(({ value, label }) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={formData.priority === value}
+              onClick={() => updateForm("priority", value)}
+              className={cn(
+                "h-12 rounded-full bg-white/10 font-bold transition active:scale-95",
+                formData.priority === value &&
+                  "bg-(--accent) text-(--on-accent)",
+              )}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        {showDueDate && (
+          <label className="mt-3 flex min-h-12 items-center justify-between font-semibold">
+            Due date
             <input
-              type="text" placeholder="What needs to be done?"
-              value={formData.title} 
-              onChange={e => updateForm("title", e.target.value)}
-              className="w-full bg-(--bg-elevated) border border-(--border) rounded-md px-3 py-2 text-sm text-(--text-primary) placeholder:text-(--text-muted) outline-none focus:border-(--accent) transition-colors"
+              type="date"
+              value={formData.due_date ?? ""}
+              onChange={(e) => updateForm("due_date", e.target.value)}
+              className="h-12 bg-transparent text-right outline-none"
             />
-        </div>
-        {/* Description */}
-        <div className="flex flex-col gap-1.5">
-            <label className="text-xs text-(--text-secondary) uppercase tracking-wide">
-              Description <span className="text-(--text-muted)">(optional)</span>
-            </label>
-            <textarea
-              placeholder="Add some details..." rows={3}
-              value={formData.description}
-              onChange={e => updateForm("description", e.target.value)}
-              className="w-full bg-(--bg-elevated) border border-(--border) rounded-md px-3 py-2 text-sm text-(--text-primary) placeholder:text-(--text-muted) outline-none focus:border-(--accent) transition-colors resize-none"
-            />
-        </div>
-        {/* Priority */}
-        <div className="flex flex-col gap-1.5">
-          <label className="text-xs text-(--text-secondary) uppercase tracking-wide">
-            Priority
           </label>
-          <div className="flex gap-2">
-            {priorities.map(priority => (
-              <button
-                key={priority.value}
-                onClick={() => updateForm("priority", priority.value)}
-                className={`flex-1 py-1.5 rounded-md text-xs font-medium border transition-all duration-150
-                  ${formData.priority === priority.value
-                    ? "border-(--accent) bg-(--accent-soft) text-(--accent)"
-                    : "border-(--border) bg-(--bg-elevated) text-(--text-secondary) hover:border-(--accent)/40 hover:text-(--text-primary)"
-                  }`}
-              >
-                {priority.label}
-              </button>
-            ))}
-          </div>
-        </div>
-        {/* Due Date */}
-        {showDueDate && <div className="flex flex-col gap-1.5">
-            <label className="text-xs text-(--text-secondary) uppercase tracking-wide">
-              Due Date <span className="text-(--text-muted)">(optional)</span>
-            </label>
-            <div className="relative">
-              <CalendarDays className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-(--text-muted)" />
-              <input
-                type="date"
-                value={formData.due_date ?? ""}
-                onChange={e => updateForm("due_date", e.target.value)}
-                className="w-full bg-(--bg-elevated) border border-(--border) rounded-md pl-9 pr-3 py-2 text-sm text-(--text-primary) outline-none focus:border-(--accent) transition-colors"
-              />
-            </div>
-        </div> }
-        {/* Actions */}
-        <div className="flex gap-2 pt-1">
-            <Button
-              onClick={handleClose}
-              className="flex-1 bg-transparent border border-(--border) text-(--text-secondary) hover:bg-(--bg-elevated) hover:text-(--text-primary) transition-colors"
-            >
-              Cancel
-            </Button>
-            <Button
-              onClick={onSubmit}
-              disabled={!formData.title.trim() || isPending}
-              className="flex-1 bg-(--accent-soft) text-(--accent) border border-(--accent)/20 hover:bg-(--accent)/20 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-            >
-              {isPending ? (
-              <span className="flex items-center gap-2"> <Loader2 className="w-3 h-3 animate-spin" /> Adding... </span>
-              ) : (submitLabel ?? "Add Task")}
-            </Button>
-        </div>
-      </div>
-    </DialogContent>
+        )}
+
+        <button
+          type="submit"
+          disabled={!canSave}
+          className="mt-4 h-14 w-full rounded-full bg-(--accent) text-lg font-extrabold text-(--on-accent) transition active:scale-95 disabled:opacity-40"
+        >
+          {isPending ? "Saving..." : (submitLabel ?? "Add task")}
+        </button>
+      </form>
+    </SheetContent>
   );
 }
