@@ -1,30 +1,27 @@
 import { Trash2 } from "lucide-react";
 import type { RecurringTask } from "../../lib/types";
+import PriorityBars from "../PriorityBars";
 
 interface DailyRoutineItemProps {
   routine: RecurringTask;
-  onDelete?: (routine: RecurringTask) => void;
+  onDelete: (routine: RecurringTask) => void;
 }
 
-export default function DailyRoutineItem({ routine, onDelete  }: DailyRoutineItemProps) {
+export default function DailyRoutineItem({ routine, onDelete }: DailyRoutineItemProps) {
   return (
-    <div className="group flex items-center justify-between py-2 px-3 rounded-lg bg-(--bg-elevated)">
-      <span className="text-sm text-(--text-primary) truncate">
+    <li className="flex min-h-15 items-center gap-3 rounded-[20px] bg-white/10 pr-2 pl-5">
+      <span className="min-w-0 flex-1 py-2 text-[17px] leading-snug font-semibold wrap-break-word">
         {routine.title}
       </span>
-      
-      <div className="flex items-center gap-2 shrink-0 ml-2">
-        <span className="text-xs px-2 py-0.5 rounded-full border capitalize shrink-0 ml-2 text-(--accent) bg-(--accent-soft) border-(--accent)/20">
-          {routine.priority}
-        </span>
-        {onDelete && <button
-          onClick={() => onDelete(routine)}
-          className="transition-opacity p-1 rounded text-(--text-muted) hover:text-red-400 hover:bg-(--bg-surface)"
-          aria-label={`Delete ${routine.title}`}
-        >
-          <Trash2 className="" size={20} />
-        </button>}
-      </div>
-    </div>
+      <PriorityBars priority={routine.priority} />
+      <button
+        type="button"
+        onClick={() => onDelete(routine)}
+        aria-label={`Delete ${routine.title}`}
+        className="grid size-11 shrink-0 place-items-center rounded-full text-(--text-secondary) active:scale-90"
+      >
+        <Trash2 size={20} aria-hidden="true" />
+      </button>
+    </li>
   );
 }

@@ -1,64 +1,90 @@
-import { DialogContent, DialogHeader, DialogTitle, } from "@/components/ui/dialog";
-import { Dialog } from "@/components/ui/dialog";
-import type { RecurringTask } from "../../lib/types";
-import DailyRoutineItem from "./DailyRoutineItem";
-import { Button } from "@/components/ui/button";
-import { Plus } from "lucide-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useCallback, useState } from "react";
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import Toast, { type ToastMessage } from "@/components/ui/toast";
 import { deleteRoutine } from "../../lib/routineStorage";
-import { useState } from "react";
+import type { RecurringTask } from "../../lib/types";
 import DeleteDialog from "../DeleteDialog";
+import DailyRoutineItem from "./DailyRoutineItem";
 
 interface DailyRoutinesListModalProps {
   open: boolean;
   onClose: () => void;
   routines: RecurringTask[];
   onAdd: () => void;
-};
+}
 
-export default function DailyRoutinesListModal({ open, onClose, routines, onAdd, } : DailyRoutinesListModalProps) {
+export default function DailyRoutinesListModal({ open, onClose, routines, onAdd, }: DailyRoutinesListModalProps) {
   const queryClient = useQueryClient();
-  const [pendingDelete, setPendingDelete] = useState<RecurringTask | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<RecurringTask | null>( null, );
+  const [error, setError] = useState<ToastMessage | null>(null);
+  const clearError = useCallback(() => setError(null), []);
 
   const { mutate, isPending } = useMutation({
-    mutationFn: (id: string) => deleteRoutine(id),
+    mutationFn: deleteRoutine,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["recurring-tasks"] });
       setPendingDelete(null);
     },
+    onError: () =>
+      setError({ type: "error", text: "Couldn't delete. Please try again." }),
   });
 
   return (
     <>
-      <Dialog open={open} onOpenChange={onClose}>
-        <DialogContent className="border-(--border) bg-(--bg-surface) text-(--text-primary)">
-          <DialogHeader>
-            <DialogTitle className="font-serif text-xl text-(--text-primary)">
-              Daily Routines
-            </DialogTitle>
-          </DialogHeader>
-          <div className="flex flex-col gap-2 mt-2">
-            {routines.map((routine) => (
-              <DailyRoutineItem key={routine.id} routine={routine} onDelete={setPendingDelete} />
-            ))}
+      <Sheet open={open} onOpenChange={onClose}>
+        <SheetContent
+          side="bottom"
+          showCloseButton={false}
+          aria-describedby={undefined}
+          className="mx-auto max-h-[90dvh] max-w-md overflow-y-auto rounded-t-4xl bg-(--bg-elevated) px-6 pt-6 pb-[calc(1.75rem+env(safe-area-inset-bottom))] text-base text-(--text-primary) duration-300 ease-out data-[side=bottom]:border-t-0 motion-reduce:transition-none starting:translate-y-full"
+        >
+          <div className="flex items-center justify-between">
+            <SheetTitle className="text-[26px] font-extrabold text-(--text-primary)">
+              Daily routines
+            </SheetTitle>
+            <button
+              type="button"
+              onClick={onClose}
+              className="h-11 pl-4 font-semibold text-(--text-secondary)"
+            >
+              Close
+            </button>
           </div>
-          <Button
+
+          {routines.length === 0 ? (
+            <p className="text-(--text-secondary)">No daily routines yet.</p>
+          ) : (
+            <ul className="flex flex-col gap-2">
+              {routines.map((routine) => (
+                <DailyRoutineItem
+                  key={routine.id}
+                  routine={routine}
+                  onDelete={setPendingDelete}
+                />
+              ))}
+            </ul>
+          )}
+
+          <button
+            type="button"
             onClick={onAdd}
-            className="w-full flex mt-2 bg-(--accent-soft) text-(--accent) border border-(--accent)/20 hover:bg-(--accent)/20 transition-colors"
+            className="h-14 w-full shrink-0 rounded-full bg-(--accent) text-lg font-extrabold text-(--on-accent) transition active:scale-95"
           >
-            <Plus />
-            Add Routine
-          </Button>
-        </DialogContent>
-      </Dialog>
+            Add a routine
+          </button>
+        </SheetContent>
+      </Sheet>
 
       <DeleteDialog
         open={!!pendingDelete}
         title="Delete routine?"
-        description={`"${pendingDelete?.title ?? ""}" will be permanently removed. Tasks already generated for today won't be affected.`}
+        description={`"${pendingDelete?.title ?? ""}" will be permanently removed.`}
         isPending={isPending}
         onConfirm={() => pendingDelete && mutate(pendingDelete.id)}
-        onCancel={() => setPendingDelete(null)} />
+        onCancel={() => setPendingDelete(null)}
+      />
+      <Toast message={error} onClose={clearError} />
     </>
   );
 }

@@ -1,38 +1,36 @@
-import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction, } from "@/components/ui/alert-dialog";
-import { Loader2 } from "lucide-react";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle, } from "@/components/ui/alert-dialog";
 import type { DeleteDialogProps } from "../lib/types";
 
 export default function DeleteDialog({ open, title, description, isPending, onConfirm, onCancel, }: DeleteDialogProps) {
   return (
     <AlertDialog open={open}>
-      <AlertDialogContent className="bg-(--bg-surface) border border-(--border)">
-        <AlertDialogHeader>
-          <AlertDialogTitle className="text-(--text-primary)">
-            {title}
-          </AlertDialogTitle>
-          <AlertDialogDescription className="text-(--text-secondary)">
-            {description}
-          </AlertDialogDescription>
-        </AlertDialogHeader>
+      <AlertDialogContent
+        onEscapeKeyDown={onCancel}
+        className="gap-0 rounded-[28px] bg-(--bg-elevated) p-6 text-(--text-primary) ring-0"
+      >
+        <AlertDialogTitle className="text-[22px] leading-tight font-extrabold">
+          {title}
+        </AlertDialogTitle>
+        <AlertDialogDescription className="mt-2 text-base wrap-anywhere text-(--text-secondary)">
+          {description}
+        </AlertDialogDescription>
 
-        <AlertDialogFooter>
+        <div className="mt-6 grid grid-cols-2 gap-2">
           <AlertDialogCancel
             onClick={onCancel}
             disabled={isPending}
-            className="bg-transparent border border-(--border) text-(--text-secondary) hover:bg-(--bg-elevated) hover:text-(--text-primary)"
+            className="h-12! rounded-full border-0! bg-white/10 text-base! font-semibold! text-(--text-primary)"
           >
             Cancel
           </AlertDialogCancel>
-
           <AlertDialogAction
             onClick={onConfirm}
             disabled={isPending}
-            className="bg-red-900/40 text-red-400 border border-red-900/60 hover:bg-red-900/60 flex items-center gap-2"
+            className="h-12! rounded-full border-0! bg-(--danger) text-base! font-bold! text-(--on-accent)"
           >
-            {isPending && <Loader2 className="size-3.5 animate-spin" />}
             Delete
           </AlertDialogAction>
-        </AlertDialogFooter>
+        </div>
       </AlertDialogContent>
     </AlertDialog>
   );
