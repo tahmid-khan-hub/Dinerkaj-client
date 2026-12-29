@@ -1,22 +1,13 @@
-import { dateKey } from "@/lib/date";
-import type { RecurringTask, Task } from "./types";
+import type { RecurringTask, TaskGroups } from "./types";
 
-// check - is this task part of today's work?
-function countsToday(task: Task, today: string): boolean {
-    if (task.status === "completed") {
-        return !!task.completed_at && dateKey(new Date(task.completed_at)) === today;
-    }
-    return !task.due_date || task.due_date <= today;
-}
-
-// counting tasks and daily routines together
-export function getDayProgress(tasks: Task[], routines: RecurringTask[], today: string) {
-    const todayTasks = tasks.filter((task) => countsToday(task, today));
-    const doneTasks = todayTasks.filter((task) => task.status === "completed");
-    const doneRoutines = routines.filter((routine) => routine.last_done === today);
+// How much of today is done, counting tasks and daily routines together
+export function getDayProgress(groups: TaskGroups, routines: RecurringTask[], today: string) {
+    const doneTasks = groups.completedToday.length;
+    const leftTasks = groups.overdue.length + groups.today.length;
+    const doneRoutines = routines.filter((routine) => routine.last_done === today).length;
 
     return {
-        done: doneTasks.length + doneRoutines.length,
-        total: todayTasks.length + routines.length,
+        done: doneTasks + doneRoutines,
+        total: doneTasks + leftTasks + routines.length,
     };
 }

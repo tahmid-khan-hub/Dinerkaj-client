@@ -69,11 +69,15 @@ export interface DailyRoutinesCardProps {
 }
 
 // TasksCard
+export interface TaskGroups {
+  overdue: Task[];
+  today: Task[];
+  later: Task[];
+  completedToday: Task[];
+}
+
 export interface ActiveTasksCardProps {
-  tasks: Task[];
-  isLoading: boolean;
-  onToggle: (id: string) => void;
-  onDelete: (id: string) => void;
+  groups: TaskGroups;
 }
 
 export interface CompletedTasksCardProps {
