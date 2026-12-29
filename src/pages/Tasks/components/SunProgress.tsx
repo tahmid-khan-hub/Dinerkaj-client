@@ -1,3 +1,8 @@
+import { useDayPart } from "@/hooks/useDayPart";
+import DaySun from "./Sky/DaySun";
+import EveningGlow from "./Sky/EveningGlow";
+import EveningSun from "./Sky/EveningSun";
+
 interface SunProgressProps {
   done: number;
   total: number;
@@ -6,7 +11,16 @@ interface SunProgressProps {
 const motion =
   "duration-900 ease-[cubic-bezier(.3,1.2,.5,1)] motion-reduce:transition-none";
 
+const looks = {
+  day: { Body: DaySun, line: "var(--accent)" },
+  evening: { Body: EveningSun, line: "#FF8A4A" },
+  night: { Body: DaySun, line: "var(--accent)" }, // the moon comes in the next step
+};
+
 export default function SunProgress({ done, total }: SunProgressProps) {
+  const dayPart = useDayPart();
+  const { Body, line } = looks[dayPart];
+
   const progress = total === 0 ? 0 : done / total; // from 0 to 1
   const left = total - done;
 
@@ -25,7 +39,9 @@ export default function SunProgress({ done, total }: SunProgressProps) {
         </defs>
 
         <g clipPath="url(#sky)">
-          {/* Dotted path the sun will follow */}
+          {dayPart === "evening" && <EveningGlow />}
+
+          {/* Dotted path the sun or moon will follow */}
           <path
             d="M40 180 A135 135 0 0 1 310 180"
             fill="none"
@@ -34,17 +50,17 @@ export default function SunProgress({ done, total }: SunProgressProps) {
             strokeDasharray="1 11"
             strokeLinecap="round"
           />
-          {/* Yellow path behind the sun */}
+          {/* Coloured line behind it */}
           <path
             d="M40 180 A135 135 0 0 1 310 180"
             fill="none"
-            stroke="var(--accent)"
+            stroke={line}
             strokeWidth="6"
             pathLength="100"
             className={`transition-[stroke-dasharray] ${motion}`}
             style={{ strokeDasharray: `${progress * 100} 200` }}
           />
-          {/* The sun */}
+          {/* The outer group moves it, the inner group keeps it upright */}
           <g
             className={`transition-transform ${motion}`}
             style={{
@@ -52,17 +68,15 @@ export default function SunProgress({ done, total }: SunProgressProps) {
               transformOrigin: "175px 180px",
             }}
           >
-            <circle cx="40" cy="180" r="38" fill="var(--bg)" />
-            <circle
-              cx="40"
-              cy="180"
-              r="29"
-              fill="none"
-              stroke="var(--accent)"
-              strokeWidth="7"
-              strokeDasharray="3.5 11.68"
-            />
-            <circle cx="40" cy="180" r="19" fill="var(--accent)" />
+            <g
+              className={`transition-transform ${motion}`}
+              style={{
+                transform: `rotate(${progress * -180}deg)`,
+                transformOrigin: "40px 180px",
+              }}
+            >
+              <Body />
+            </g>
           </g>
         </g>
 
