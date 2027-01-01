@@ -1,4 +1,5 @@
 import { useDayPart } from "@/hooks/useDayPart";
+import LivingSky from "./LivingSky/LivingSky";
 import River from "./River/River";
 import DaySun from "./Sky/DaySun";
 import EveningGlow from "./Sky/EveningGlow";
@@ -34,7 +35,8 @@ export default function SunProgress({ done, total }: SunProgressProps) {
   return (
     <>
       <div className="relative mx-auto mt-3 max-w-87.5">
-        <svg viewBox="0 0 350 180" className="block w-full" aria-hidden="true">
+        <LivingSky />
+        <svg viewBox="0 0 350 180" className="relative block w-full" aria-hidden="true">
           <defs>
             {/* Hides everything below the horizon line */}
             <clipPath id="sky">

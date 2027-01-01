@@ -1,0 +1,88 @@
+/* Soft side edges when the screen is wider than the sky */
+@media (min-width: 391px) {
+  .living-sky {
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+}
+
+/* Carries clouds and birds from the left side to the right side */
+.sky-cross {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  animation: sky-cross 70s linear infinite;
+  will-change: transform;
+}
+
+/* Swings from the bottom of the string */
+.sky-kite {
+  transform-origin: 20px 170px;
+  animation: sky-kite 5.5s ease-in-out infinite alternate;
+}
+
+.sky-kite-tail {
+  transform-origin: 30px 44px;
+  animation: sky-kite-tail 1.3s ease-in-out infinite alternate;
+}
+
+.sky-bird {
+  animation: sky-bird 0.42s ease-in-out infinite alternate;
+}
+
+/* The outer part flies around, the inner part glows on and off */
+.sky-firefly {
+  animation: sky-firefly 7s ease-in-out infinite alternate;
+}
+
+.sky-firefly-light {
+  animation: sky-firefly-light 2.3s ease-in-out infinite alternate;
+}
+
+/* Waits most of the time, then crosses quickly */
+.sky-shooting-star {
+  opacity: 0;
+  animation: sky-shooting-star 9s ease-in -4s infinite;
+}
+
+@keyframes sky-cross {
+  from { transform: translateX(-26%); }
+  to { transform: translateX(102%); }
+}
+
+@keyframes sky-kite {
+  from { transform: rotate(-9deg); }
+  to { transform: rotate(7deg); }
+}
+
+@keyframes sky-kite-tail {
+  from { transform: rotate(-14deg); }
+  to { transform: rotate(16deg); }
+}
+
+@keyframes sky-bird {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(0.3); }
+}
+
+@keyframes sky-firefly {
+  to { transform: translate(var(--fly-x), var(--fly-y)); }
+}
+
+@keyframes sky-firefly-light {
+  from { opacity: 0.05; }
+  40% { opacity: 0.2; }
+  to { opacity: 1; }
+}
+
+@keyframes sky-shooting-star {
+  0%, 74% { opacity: 0; transform: rotate(-28deg) translateX(40px); }
+  77% { opacity: 1; }
+  84%, 100% { opacity: 0; transform: rotate(-28deg) translateX(-190px); }
+}
+
+/* Hold still when the phone is set to reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .living-sky * {
+    animation-play-state: paused !important;
+  }
+}
