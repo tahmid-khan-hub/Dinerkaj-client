@@ -1,14 +1,14 @@
 /* Water and boat colours for each part of the day */
 .river {
-  --water-back: #1C3E4C;
-  --water-middle: #235363;
-  --water-front: #17313D;
-  --shine: #FFD21F;
+  --water-back: #A9DCE6;
+  --water-middle: #6FC0D3;
+  --water-front: #3F9FBA;
+  --shine: #FFF8DC;
   --hull: #A4582A;
   --hull-dark: #7A3D1B;
   --roof: #E3B565;
-  --roof-line: #A97B35;
-  --boatman: #F6F5F0;
+  --roof-line: #8A6022;
+  --boatman: #FFFFFF;
 }
 
 .river[data-time="evening"] {

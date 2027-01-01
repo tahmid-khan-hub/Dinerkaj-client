@@ -1,6 +1,6 @@
 const clouds = [
-    { top: 14, width: 92, opacity: 0.13, seconds: 70, delay: -14 },
-    { top: 62, width: 64, opacity: 0.09, seconds: 95, delay: -70 },
+    { top: 14, width: 92, opacity: 0.95, seconds: 70, delay: -14 },
+    { top: 62, width: 64, opacity: 0.7, seconds: 95, delay: -70 },
 ];
 
 export default function Clouds() {

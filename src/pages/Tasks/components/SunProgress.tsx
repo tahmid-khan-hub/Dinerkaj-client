@@ -16,7 +16,7 @@ const motion =
   "duration-900 ease-[cubic-bezier(.3,1.2,.5,1)] motion-reduce:transition-none";
 
 const looks = {
-  day: { Body: DaySun, line: "var(--accent)" },
+  day: { Body: DaySun, line: "#E8590C" },
   evening: { Body: EveningSun, line: "#FF8A4A" },
   night: { Body: NightMoon, line: "#FFF1BF" },
 };
