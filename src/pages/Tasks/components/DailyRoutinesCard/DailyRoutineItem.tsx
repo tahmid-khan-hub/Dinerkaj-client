@@ -9,7 +9,7 @@ interface DailyRoutineItemProps {
 
 export default function DailyRoutineItem({ routine, onDelete }: DailyRoutineItemProps) {
   return (
-    <li className="flex min-h-15 items-center gap-3 rounded-[20px] bg-white/10 pr-2 pl-5">
+    <li className="flex min-h-15 items-center gap-3 rounded-[20px] bg-(--tint)/10 pr-2 pl-5">
       <span className="min-w-0 flex-1 py-2 text-[17px] leading-snug font-semibold wrap-break-word">
         {routine.title}
       </span>

@@ -59,7 +59,7 @@ export default function DailyRoutinesCard({ onSuccess, onError }: DailyRoutinesC
                     aria-label="Add a daily routine"
                     className="group flex flex-col items-center gap-1.5"
                 >
-                    <span className="grid size-15 place-items-center rounded-full border-2 border-dashed border-white/30 text-(--accent) transition duration-200 group-active:scale-90">
+                    <span className="grid size-15 place-items-center rounded-full border-2 border-dashed border-(--tint)/30 text-(--accent) transition duration-200 group-active:scale-90">
                         <Plus size={26} />
                     </span>
                     <span className="text-sm leading-tight text-(--text-secondary)">Add</span>

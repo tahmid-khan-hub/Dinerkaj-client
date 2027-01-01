@@ -20,7 +20,7 @@ export default function RoutineCircle({ title, done, onToggle }: RoutineCirclePr
                     "grid size-15 place-items-center rounded-full border-2 text-2xl font-extrabold transition duration-200 group-active:scale-90",
                     done
                         ? "border-(--accent) bg-(--accent) text-(--on-accent)"
-                        : "border-white/30 bg-white/5",
+                        : "border-(--tint)/30 bg-(--tint)/5",
                 )}
             >
                 {done ? <Check size={28} strokeWidth={3} /> : title.charAt(0).toUpperCase()}

@@ -52,7 +52,8 @@ export default function SunProgress({ done, total }: SunProgressProps) {
             <path
               d="M40 180 A135 135 0 0 1 310 180"
               fill="none"
-              stroke="rgba(255,255,255,.16)"
+              stroke="var(--tint)"
+              strokeOpacity="0.2"
               strokeWidth="4"
               strokeDasharray="1 11"
               strokeLinecap="round"

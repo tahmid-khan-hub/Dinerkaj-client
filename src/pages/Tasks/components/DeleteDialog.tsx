@@ -19,14 +19,14 @@ export default function DeleteDialog({ open, title, description, isPending, onCo
           <AlertDialogCancel
             onClick={onCancel}
             disabled={isPending}
-            className="h-12! rounded-full border-0! bg-white/10 text-base! font-semibold! text-(--text-primary)"
+            className="h-12! rounded-full border-0! bg-(--tint)/10 text-base! font-semibold! text-(--text-primary)"
           >
             Cancel
           </AlertDialogCancel>
           <AlertDialogAction
             onClick={onConfirm}
             disabled={isPending}
-            className="h-12! rounded-full border-0! bg-(--danger) text-base! font-bold! text-(--on-accent)"
+            className="h-12! rounded-full border-0! bg-(--danger) text-base! font-bold! text-(--on-danger)"
           >
             Delete
           </AlertDialogAction>

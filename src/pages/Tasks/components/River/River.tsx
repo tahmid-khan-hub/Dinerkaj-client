@@ -11,7 +11,7 @@ export default function River({ progress }: { progress: number }) {
         <div
             aria-hidden="true"
             data-time={dayPart}
-            className="river pointer-events-none relative -mx-5 -mb-2 h-21.5 overflow-hidden border-t-2 border-white/28 bg-(--water-back)"
+            className="river pointer-events-none relative -mx-5 -mb-2 h-21.5 overflow-hidden border-t-2 border-(--tint)/28 bg-(--water-back)"
         >
             <Wave color="var(--water-middle)" className="river-wave-back top-3.5" />
             <WaterShine progress={progress} />

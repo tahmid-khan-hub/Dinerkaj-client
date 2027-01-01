@@ -13,7 +13,7 @@ export default function PriorityBars({ priority }: { priority: Priority }) {
                     className={cn(
                         "w-1.25 rounded-xs",
                         height,
-                        i < levels[priority] ? "bg-(--accent)" : "bg-white/20",
+                        i < levels[priority] ? "bg-(--accent)" : "bg-(--tint)/20",
                     )}
                 />
             ))}

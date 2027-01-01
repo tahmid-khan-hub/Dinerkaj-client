@@ -36,8 +36,8 @@ export default function Toast({ message, onClose }: ToastProps) {
                         exit={{ opacity: 0, y: -40 }}
                         transition={{ duration: 0.25 }}
                         className={cn(
-                            "flex min-h-13 w-full max-w-md items-center gap-3 rounded-full px-5 py-2 font-semibold text-(--on-accent)",
-                            isError ? "bg-(--danger)" : "bg-(--text-primary)",
+                            "flex min-h-13 w-full max-w-md items-center gap-3 rounded-full px-5 py-2 font-semibold",
+                            isError ? "bg-(--danger) text-(--on-danger)" : "bg-(--text-primary) text-(--bg)",
                         )}
                     >
                         <Icon size={22} strokeWidth={2.4} aria-hidden="true" className="shrink-0" />

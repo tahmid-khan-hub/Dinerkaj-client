@@ -33,7 +33,7 @@ export default function TaskDetails({ task, onDelete }: TaskDetailsProps) {
                         <button
                             type="button"
                             onClick={() => setConfirmOpen(true)}
-                            className="flex h-11 items-center gap-2 rounded-full bg-white/10 px-5 font-semibold active:scale-95"
+                            className="flex h-11 items-center gap-2 rounded-full bg-(--tint)/10 px-5 font-semibold active:scale-95"
                         >
                             <Trash2 size={18} aria-hidden="true" />
                             Delete

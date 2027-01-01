@@ -29,6 +29,9 @@
   --success:        #7DD68F;
   --danger:         #FF9478;
 
+  --on-danger:      #1A1703;
+  --tint:           #FFFFFF;
+  
   --radius-sm:    8px;
   --radius-md:    14px;
   --radius-lg:    20px;

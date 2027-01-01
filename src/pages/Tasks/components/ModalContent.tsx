@@ -55,7 +55,7 @@ export default function ModalContent({ formData, updateForm, handleClose, isPend
               aria-pressed={formData.priority === value}
               onClick={() => updateForm("priority", value)}
               className={cn(
-                "h-12 rounded-full bg-white/10 font-bold transition active:scale-95",
+                "h-12 rounded-full bg-(--tint)/10 font-bold transition active:scale-95",
                 formData.priority === value &&
                   "bg-(--accent) text-(--on-accent)",
               )}
