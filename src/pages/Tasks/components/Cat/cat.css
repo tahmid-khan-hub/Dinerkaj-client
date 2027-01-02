@@ -1,0 +1,249 @@
+/* Day: orange cat */
+.cat {
+  --cat: #F08A3C;
+  --cat-dark: #CF6A22;
+  --cat-far: #B95C1B; /* the legs on the far side */
+  --cat-light: #FFF3DF;
+  --cat-ink: #1A1703;
+  --cat-pink: #FFB9A3;
+  --cat-collar: #2F8CA8;
+}
+
+/* Evening: silver cat */
+.cat[data-time="evening"] {
+  --cat: #B4C1D1;
+  --cat-dark: #7788A0;
+  --cat-far: #66778E;
+  --cat-light: #F4F7FA;
+  --cat-ink: #1D2430;
+  --cat-pink: #F2A9A0;
+  --cat-collar: #FFD21F;
+}
+
+/* Night: white cat */
+.cat[data-time="night"] {
+  --cat: #F6F4EF;
+  --cat-dark: #CDC8C0;
+  --cat-light: #FFFFFF;
+  --cat-ink: #2A2723;
+  --cat-pink: #F2A9A0;
+}
+
+/* ── Sitting ── */
+.cat-tail {
+  transform-origin: 43px 50px;
+  animation: cat-tail 1.9s ease-in-out infinite alternate;
+}
+
+.cat-head {
+  transform-origin: 28px 28px;
+  animation: cat-look 7s ease-in-out infinite;
+}
+
+.cat-eyes {
+  transform-origin: 28px 18px;
+  animation: cat-blink 4.2s linear infinite;
+}
+
+.cat-ear {
+  transform-origin: 38px 12px;
+  animation: cat-ear 5.3s linear infinite;
+}
+
+/* Happy: the tail speeds up and the head rubs from side to side */
+.cat-happy .cat-tail {
+  animation-duration: 0.35s;
+}
+
+.cat-happy .cat-head {
+  animation: cat-rub 0.5s ease-in-out infinite alternate;
+}
+
+/* ── Washing ── */
+.cat-washing .cat-head {
+  animation: cat-lick 0.55s ease-in-out infinite alternate;
+}
+
+.cat-paw {
+  transform-origin: 38px 46px;
+  animation: cat-paw 0.55s ease-in-out infinite alternate;
+}
+
+/* ── Walking ── */
+.cat-leg {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: cat-leg 0.42s ease-in-out infinite alternate;
+}
+
+.cat-leg-back {
+  animation-direction: alternate-reverse;
+}
+
+.cat-body {
+  transform-origin: 18px 46px;
+  animation: cat-step 0.21s ease-in-out infinite alternate;
+}
+
+.cat-walk-tail {
+  transform-origin: 15px 32px;
+  animation: cat-walk-tail 1s ease-in-out infinite alternate;
+}
+
+/* ── Stretching ── */
+.cat-stretching .cat-leg {
+  animation: none;
+}
+
+.cat-stretching .cat-body {
+  animation: cat-stretch 2.6s ease-in-out both;
+}
+
+.cat-stretching .cat-leg-front {
+  animation: cat-reach 2.6s ease-in-out both;
+}
+
+/* ── Sleeping ── */
+.cat-breath {
+  transform-origin: 34px 56px;
+  animation: cat-breath 2.6s ease-in-out infinite alternate;
+}
+
+.cat-sleep-head {
+  transform-origin: 20px 54px;
+  transition: transform 0.4s;
+}
+
+.cat-looking .cat-sleep-head {
+  transform: translateY(-5px) rotate(-5deg);
+}
+
+.cat-sleep-ear {
+  transform-origin: 24px 36px;
+  animation: cat-ear 6.1s linear infinite;
+}
+
+.cat-sleep-tail {
+  transform-origin: 58px 51px;
+  animation: cat-sleep-tail 6.5s ease-in-out infinite;
+}
+
+.cat-z {
+  opacity: 0;
+  animation: cat-z 3.9s ease-out infinite;
+}
+
+.cat-z-late {
+  animation-delay: -1.95s;
+}
+
+/* ── Hearts ── */
+.cat-heart {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: cat-heart 1.3s ease-out;
+}
+
+.cat-heart-late {
+  animation-delay: 0.18s;
+}
+
+@keyframes cat-tail {
+  from { transform: rotate(-10deg); }
+  to { transform: rotate(20deg); }
+}
+
+@keyframes cat-look {
+  0%, 38% { transform: none; }
+  46%, 64% { transform: rotate(-9deg); }
+  72%, 100% { transform: rotate(3deg); }
+}
+
+@keyframes cat-blink {
+  0%, 93%, 100% { transform: none; }
+  96% { transform: scaleY(0.08); }
+}
+
+@keyframes cat-ear {
+  0%, 86%, 92%, 100% { transform: none; }
+  89%, 95% { transform: rotate(14deg); }
+}
+
+@keyframes cat-rub {
+  from { transform: rotate(-8deg); }
+  to { transform: rotate(8deg); }
+}
+
+@keyframes cat-lick {
+  from { transform: rotate(7deg) translateY(1px); }
+  to { transform: rotate(12deg) translateY(3px); }
+}
+
+@keyframes cat-paw {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(7deg); }
+}
+
+@keyframes cat-leg {
+  from { transform: rotate(-24deg); }
+  to { transform: rotate(24deg); }
+}
+
+@keyframes cat-step {
+  to { transform: translateY(-1.2px); }
+}
+
+@keyframes cat-walk-tail {
+  from { transform: rotate(-8deg); }
+  to { transform: rotate(12deg); }
+}
+
+@keyframes cat-stretch {
+  0%, 100% { transform: none; }
+  30%, 75% { transform: rotate(15deg) translateX(-2px); }
+}
+
+@keyframes cat-reach {
+  0%, 100% { transform: none; }
+  30%, 75% { transform: rotate(-62deg); }
+}
+
+@keyframes cat-breath {
+  to { transform: scaleY(1.09); }
+}
+
+@keyframes cat-sleep-tail {
+  0%, 78%, 100% { transform: none; }
+  84% { transform: rotate(9deg); }
+  90% { transform: rotate(-2deg); }
+  95% { transform: rotate(6deg); }
+}
+
+@keyframes cat-z {
+  0% { opacity: 0; transform: none; }
+  25% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(9px, -18px); }
+}
+
+@keyframes cat-heart {
+  0% { opacity: 0; transform: translateY(6px) scale(0.3); }
+  25% { opacity: 1; transform: translateY(-4px) scale(1.1); }
+  100% { opacity: 0; transform: translateY(-24px) scale(0.9); }
+}
+
+/* Hold still when the phone is set to reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .cat * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .cat-z {
+    opacity: 0.7;
+  }
+
+  .cat-heart {
+    opacity: 1;
+  }
+}
