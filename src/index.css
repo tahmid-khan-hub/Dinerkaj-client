@@ -31,10 +31,33 @@
 
   --on-danger:      #1A1703;
   --tint:           #FFFFFF;
+  --page-sky:       none;    /* only the day has sky colours behind the page */
   
   --radius-sm:    8px;
   --radius-md:    14px;
   --radius-lg:    20px;
+}
+
+ /* ── Day: morning sky ── */
+:root[data-time="day"] {
+  color-scheme: light;
+  --bg:             #FFF3CC;
+  --bg-surface:     #FFFFFF;
+  --bg-elevated:    #FFFCF0;
+  --border:         #D9CC9C;
+  --text-primary:   #1A1703;
+  --text-secondary: #5E511C;
+  --text-muted:     #6E6128;
+  /* Buttons turn dark with yellow on top, since yellow would get lost here */
+  --accent:         #1A1703;
+  --accent-soft:    rgba(26, 23, 3, 0.1);
+  --on-accent:      #FFD21F;
+  --success:        #2B7A3D;
+  --danger:         #B3260A;
+  --on-danger:      #FFFFFF;
+
+  --tint:           #1A1703;
+  --page-sky:       linear-gradient(#FFC933, #FFE085 200px, #FFF3CC 370px);
 }
 
 @layer base {
