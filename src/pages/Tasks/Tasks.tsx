@@ -9,6 +9,7 @@ import CompletedTasksCard from "./components/TasksCard/CompletedTasksCard";
 import DailyRoutinesCard from "./components/DailyRoutinesCard/DailyRoutinesCard";
 import Toast, { type ToastMessage } from "@/components/ui/toast";
 import SunProgress from "./components/SunProgress";
+import BarCat from "./components/Cat/BarCat";
 import AddButton from "@/components/layout/AddButton";
 import { useToday } from "@/hooks/useToday";
 import { getDayProgress } from "./lib/dayProgress";
@@ -24,7 +25,7 @@ export default function TasksPage(){
         queryFn: getTasks,
     })
 
-    const { data: routines = [] } = useQuery({
+    const { data: routines = [], isLoading: routinesLoading } = useQuery({
         queryKey: ["recurring-tasks"],
         queryFn: getRoutines,
     })
@@ -69,6 +70,8 @@ export default function TasksPage(){
                 <CompletedTasksCard tasks={groups.completedToday} onToggle={handleToggle} />
             </div>
 
+            {/* Waits for the saved data, so it does not hop when the page opens */}
+            {!isLoading && !routinesLoading && <BarCat done={progress.done} />}
             <AddButton label="Add a task" onClick={() => setModalOpen(true)} />
 
             <AddTaskModal
